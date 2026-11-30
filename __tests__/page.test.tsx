@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
-import Page from "../app/page";
+import Page from "../app/(site)/page";
 
 afterEach(() => {
   cleanup();

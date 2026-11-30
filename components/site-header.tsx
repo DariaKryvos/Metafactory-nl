@@ -1,0 +1,34 @@
+import Image from 'next/image'
+import Link from 'next/link'
+
+import { getSettings } from '@/sanity/lib/data'
+import { MainNav } from './main-nav'
+
+export async function SiteHeader() {
+  const settings = await getSettings()
+  const siteName = settings?.siteName ?? 'MetaFactory'
+  const logo = settings?.logo
+
+  return (
+    <header className="relative border-b border-zinc-200 bg-background dark:border-zinc-800">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 sm:px-6">
+        <Link href="/" className="flex items-center gap-2 text-lg font-semibold">
+          {logo?.url ? (
+            <Image
+              src={logo.url}
+              alt={logo.alt ?? siteName}
+              width={logo.width}
+              height={logo.height}
+              className="h-8 w-auto"
+              priority
+            />
+          ) : (
+            siteName
+          )}
+        </Link>
+
+        <MainNav items={settings?.navigation ?? []} />
+      </div>
+    </header>
+  )
+}
