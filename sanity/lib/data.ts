@@ -1,8 +1,8 @@
 import { cacheLife, cacheTag } from 'next/cache'
 
 import { sanityFetch } from './live'
-import { SETTINGS_QUERY } from './queries'
-import type { SiteSettings } from './types'
+import { HOMEPAGE_QUERY, SETTINGS_QUERY } from './queries'
+import type { Homepage, SiteSettings } from './types'
 
 // Cached with Next.js Cache Components. <SanityLive /> revalidates the
 // returned tags when content is published, so edits show up right away;
@@ -15,4 +15,16 @@ export async function getSettings(): Promise<SiteSettings | null> {
   if (tags.length > 0) cacheTag(...tags)
 
   return data as SiteSettings | null
+}
+
+// Same caching pattern as getSettings(). Returns null until the
+// Homepage document has been published in the Studio.
+export async function getHomepage(): Promise<Homepage | null> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: HOMEPAGE_QUERY, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return data as Homepage | null
 }

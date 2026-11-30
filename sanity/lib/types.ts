@@ -24,3 +24,22 @@ export type SiteSettings = {
   } | null
   navigation: NavItem[] | null
 }
+
+export type HeroButton = {
+  _key: string
+  label: string
+  url: string
+  style: 'Primary' | 'Secondary' | 'Ghost' | null
+}
+
+export type Homepage = {
+  heroHeading: string | null
+  heroSubheading: string | null
+  heroImage: {
+    alt: string | null
+    url: string
+    width: number
+    height: number
+  } | null
+  heroButtons: HeroButton[] | null
+}

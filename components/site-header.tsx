@@ -20,10 +20,22 @@ export async function SiteHeader() {
               width={logo.width}
               height={logo.height}
               className="h-8 w-auto"
-              priority
+              fetchPriority="high"
             />
           ) : (
-            siteName
+            <>
+              {/* Brand mark from /public/logos; alt is empty because the
+                  site name next to it already says what it is. */}
+              <Image
+                src="/logos/metafactory-mark-teal.png"
+                alt=""
+                width={4000}
+                height={2048}
+                className="h-7 w-auto"
+                fetchPriority="high"
+              />
+              <span className="uppercase tracking-wide text-foreground">{siteName}</span>
+            </>
           )}
         </Link>
 

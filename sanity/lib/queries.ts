@@ -19,3 +19,24 @@ export const SETTINGS_QUERY = defineQuery(`
     }
   }
 `)
+
+// Homepage is a singleton with the fixed id "homepage" (see sanity/structure.ts).
+// For now only the hero fields; intro and sections are added in later steps.
+export const HOMEPAGE_QUERY = defineQuery(`
+  *[_id == "homepage"][0]{
+    heroHeading,
+    heroSubheading,
+    heroImage{
+      alt,
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height
+    },
+    heroButtons[]{
+      _key,
+      label,
+      url,
+      style
+    }
+  }
+`)

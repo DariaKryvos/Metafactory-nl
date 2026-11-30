@@ -1,18 +1,34 @@
 import { afterEach, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
-import Page from "../app/(site)/page";
+import { HomeHero } from "@/components/home-hero";
 
 afterEach(() => {
   cleanup();
 });
 
-test("home page renders the main heading", () => {
-  render(<Page />);
-  expect(screen.getByRole("heading", { level: 1 })).toBeDefined();
+const hero = {
+  heroHeading: "IT-expertise voor mens, business en innovatie.",
+  heroSubheading: "Consultancy, talent en eigen software.",
+  heroImage: null,
+  heroButtons: [
+    { _key: "a", label: "Boek een sessie", url: "/contact", style: "Primary" as const },
+  ],
+};
+
+test("hero renders the heading with the last word highlighted", () => {
+  render(<HomeHero {...hero} />);
+  const heading = screen.getByRole("heading", { level: 1 });
+  expect(heading.textContent).toBe(hero.heroHeading);
+  expect(heading.querySelector("span")?.textContent).toBe("innovatie.");
 });
 
-test("home page links to the Next.js documentation", () => {
-  render(<Page />);
-  const link = screen.getByRole("link", { name: "Documentation" });
-  expect(link.getAttribute("href")).toContain("nextjs.org/docs");
+test("hero renders the buttons as links", () => {
+  render(<HomeHero {...hero} />);
+  const link = screen.getByRole("link", { name: /Boek een sessie/ });
+  expect(link.getAttribute("href")).toBe("/contact");
+});
+
+test("hero renders nothing without a heading", () => {
+  const { container } = render(<HomeHero {...hero} heroHeading={null} />);
+  expect(container.innerHTML).toBe("");
 });
