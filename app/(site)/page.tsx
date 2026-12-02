@@ -1,3 +1,4 @@
+import { HomeCards } from '@/components/home-cards'
 import { HomeHero } from '@/components/home-hero'
 import { getHomepage } from '@/sanity/lib/data'
 
@@ -12,5 +13,10 @@ export default async function Home() {
     )
   }
 
-  return <HomeHero {...homepage} />
+  return (
+    <>
+      <HomeHero {...homepage} />
+      <HomeCards cards={homepage.cards} />
+    </>
+  )
 }

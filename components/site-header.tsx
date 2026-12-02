@@ -10,9 +10,10 @@ export async function SiteHeader() {
   const logo = settings?.logo
 
   return (
-    <header className="relative border-b border-zinc-200 bg-background dark:border-zinc-800">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 text-lg font-semibold">
+    <header className="relative bg-background">
+      {/* Same width as the homepage content, so logo and button line up with it */}
+      <div className="mx-auto flex max-w-[1360px] items-center gap-6 px-4 py-5 sm:px-6 lg:px-8 2xl:max-w-[min(94vw,2200px)]">
+        <Link href="/" className="flex items-center gap-3 text-2xl font-bold tracking-tight">
           {logo?.url ? (
             <Image
               src={logo.url}
@@ -31,15 +32,26 @@ export async function SiteHeader() {
                 alt=""
                 width={4000}
                 height={2048}
-                className="h-7 w-auto"
+                className="h-10 w-auto"
                 fetchPriority="high"
               />
-              <span className="uppercase tracking-wide text-foreground">{siteName}</span>
+              <span className="uppercase text-foreground">{siteName}</span>
             </>
           )}
         </Link>
 
-        <MainNav items={settings?.navigation ?? []} />
+        {/* Right side: menu, then the call-to-action button */}
+        <div className="ml-auto flex items-center gap-8">
+          <MainNav items={settings?.navigation ?? []} />
+
+          <Link
+            href="/contact"
+            className="hidden items-center gap-3 rounded-full border border-white/40 px-7 py-3 whitespace-nowrap text-lg font-medium text-foreground transition hover:border-white xl:inline-flex"
+          >
+            Plan een sessie
+            <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
       </div>
     </header>
   )

@@ -67,6 +67,54 @@ export const homepageType = defineType({
       ],
     }),
 
+    // ── Cards (below the hero) ────────────────────────────────────────────
+    defineField({
+      name: 'cards',
+      title: 'Cards',
+      description: 'Image cards shown right below the hero, e.g. Consultancy, Werken bij, OpenJCockpit.',
+      type: 'array',
+      group: 'cards',
+      validation: (Rule) => Rule.max(3).warning('The design is made for 3 cards.'),
+      of: [
+        {
+          type: 'object',
+          name: 'card',
+          title: 'Card',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Title',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'url',
+              title: 'Link',
+              type: 'string',
+              description: 'Where the card goes when clicked. Use relative paths for internal pages (e.g. /consultancy).',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'image',
+              title: 'Background Image',
+              type: 'image',
+              options: { hotspot: true },
+              validation: (Rule) => Rule.required(),
+              fields: [
+                defineField({
+                  name: 'alt',
+                  title: 'Alt Text',
+                  type: 'string',
+                  validation: (Rule) => Rule.required().error('Alt text is required for accessibility.'),
+                }),
+              ],
+            }),
+          ],
+          preview: { select: { title: 'title', subtitle: 'url', media: 'image' } },
+        },
+      ],
+    }),
+
     // ── Intro ─────────────────────────────────────────────────────────────
     defineField({
       name: 'introHeading',
@@ -134,6 +182,7 @@ export const homepageType = defineType({
 
   groups: [
     { name: 'hero', title: 'Hero' },
+    { name: 'cards', title: 'Cards' },
     { name: 'intro', title: 'Intro' },
     { name: 'sections', title: 'Sections' },
     { name: 'seo', title: 'SEO' },

@@ -37,6 +37,15 @@ export const HOMEPAGE_QUERY = defineQuery(`
       label,
       url,
       style
+    },
+    cards[]{
+      _key,
+      title,
+      url,
+      image{
+        alt,
+        "url": asset->url
+      }
     }
   }
 `)

@@ -12,9 +12,9 @@ function isActive(pathname: string, url: string) {
 }
 
 function linkClass(active: boolean) {
-  return active
-    ? 'font-medium text-foreground'
-    : 'text-zinc-600 hover:text-foreground dark:text-zinc-400'
+  // Navy text; the current page gets a teal underline, others get it on hover.
+  const base = 'text-foreground decoration-primary decoration-2 underline-offset-8 transition'
+  return active ? `${base} underline` : `${base} hover:underline`
 }
 
 export function MainNav({ items }: { items: NavItem[] }) {
@@ -26,7 +26,7 @@ export function MainNav({ items }: { items: NavItem[] }) {
   return (
     <nav aria-label="Main">
       {/* Desktop: dropdowns open on hover and on keyboard focus */}
-      <ul className="hidden items-center gap-8 md:flex">
+      <ul className="hidden items-center gap-8 whitespace-nowrap text-lg xl:flex">
         {items.map((item) => {
           const active = isActive(pathname, item.url)
           return (
@@ -41,7 +41,7 @@ export function MainNav({ items }: { items: NavItem[] }) {
 
               {item.children?.length ? (
                 <div className="invisible absolute left-0 top-full z-20 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  <ul className="min-w-48 rounded-md border border-zinc-200 bg-background py-2 shadow-lg dark:border-zinc-800">
+                  <ul className="min-w-48 rounded-md border border-white/15 bg-background py-2 shadow-lg dark:border-zinc-800">
                     {item.children.map((child) => {
                       const childActive = isActive(pathname, child.url)
                       return (
@@ -67,7 +67,7 @@ export function MainNav({ items }: { items: NavItem[] }) {
       {/* Mobile: toggle button + full-width panel with all links expanded */}
       <button
         type="button"
-        className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm md:hidden dark:border-zinc-700"
+        className="rounded-md border border-white/30 px-3 py-1.5 text-sm xl:hidden dark:border-zinc-700"
         aria-expanded={mobileOpen}
         aria-controls="mobile-menu"
         onClick={() => setMobileOpen((open) => !open)}
@@ -78,7 +78,7 @@ export function MainNav({ items }: { items: NavItem[] }) {
       {mobileOpen ? (
         <ul
           id="mobile-menu"
-          className="absolute inset-x-0 top-full z-20 space-y-1 border-b border-zinc-200 bg-background px-4 py-4 md:hidden dark:border-zinc-800"
+          className="absolute inset-x-0 top-full z-20 space-y-1 border-b border-white/15 bg-background px-4 py-4 xl:hidden dark:border-zinc-800"
         >
           {items.map((item) => (
             <li key={item._key}>
@@ -91,7 +91,7 @@ export function MainNav({ items }: { items: NavItem[] }) {
                 {item.label}
               </Link>
               {item.children?.length ? (
-                <ul className="ml-4 border-l border-zinc-200 pl-4 dark:border-zinc-800">
+                <ul className="ml-4 border-l border-white/15 pl-4 dark:border-zinc-800">
                   {item.children.map((child) => (
                     <li key={child._key}>
                       <Link

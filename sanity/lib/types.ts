@@ -42,4 +42,15 @@ export type Homepage = {
     height: number
   } | null
   heroButtons: HeroButton[] | null
+  cards: HomeCard[] | null
+}
+
+export type HomeCard = {
+  _key: string
+  title: string
+  url: string
+  image: {
+    alt: string | null
+    url: string | null
+  } | null
 }
