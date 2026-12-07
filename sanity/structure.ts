@@ -3,7 +3,7 @@ import { HomeIcon, CogIcon, EditIcon, UsersIcon, OlistIcon, StarIcon, DocumentIc
 
 // Document types that should NOT appear in the auto-generated list
 // (singletons are listed manually below)
-const SINGLETON_TYPES = new Set(['homepage', 'globalSettings'])
+const SINGLETON_TYPES = new Set(['homepage', 'globalSettings', 'consultancyPage'])
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -18,6 +18,16 @@ export const structure: StructureResolver = (S) =>
             .schemaType('homepage')
             .documentId('homepage')
             .title('Homepage')
+        ),
+
+      S.listItem()
+        .title('Consultancy page')
+        .icon(StarIcon)
+        .child(
+          S.document()
+            .schemaType('consultancyPage')
+            .documentId('consultancyPage')
+            .title('Consultancy page')
         ),
 
       S.listItem()

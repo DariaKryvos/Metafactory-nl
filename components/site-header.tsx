@@ -13,7 +13,7 @@ export async function SiteHeader() {
     <header className="relative bg-background">
       {/* Same width as the homepage content, so logo and button line up with it */}
       <div className="mx-auto flex max-w-[1360px] items-center gap-6 px-4 py-5 sm:px-6 lg:px-8 2xl:max-w-[min(94vw,2200px)]">
-        <Link href="/" className="flex items-center gap-3 text-2xl font-bold tracking-tight">
+        <Link href="/" className="flex items-center gap-3 text-xl font-bold tracking-tight">
           {logo?.url ? (
             <Image
               src={logo.url}
@@ -32,7 +32,7 @@ export async function SiteHeader() {
                 alt=""
                 width={4000}
                 height={2048}
-                className="h-10 w-auto"
+                className="h-8 w-auto"
                 fetchPriority="high"
               />
               <span className="uppercase text-foreground">{siteName}</span>
@@ -41,14 +41,15 @@ export async function SiteHeader() {
         </Link>
 
         {/* Right side: menu, then the call-to-action button */}
-        <div className="ml-auto flex items-center gap-8">
+        <div className="ml-auto flex items-center gap-12">
           <MainNav items={settings?.navigation ?? []} />
 
+          {/* Orange outline button; fills orange on hover */}
           <Link
             href="/contact"
-            className="hidden items-center gap-3 rounded-full border border-white/40 px-7 py-3 whitespace-nowrap text-lg font-medium text-foreground transition hover:border-white xl:inline-flex"
+            className="hidden items-center gap-3 rounded-sm border border-secondary px-5 py-2.5 whitespace-nowrap text-sm font-semibold text-foreground transition hover:bg-secondary hover:text-white xl:inline-flex"
           >
-            Plan een sessie
+            Plan een gesprek
             <span aria-hidden="true">↗</span>
           </Link>
         </div>

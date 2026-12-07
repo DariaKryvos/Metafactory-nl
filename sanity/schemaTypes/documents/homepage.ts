@@ -9,6 +9,27 @@ export const homepageType = defineType({
   fields: [
     // ── Hero ──────────────────────────────────────────────────────────────
     defineField({
+      name: 'heroLayout',
+      title: 'Hero — Layout',
+      type: 'string',
+      group: 'hero',
+      options: {
+        list: [
+          { title: 'Photo with slanted edge (right half)', value: 'slanted' },
+          { title: 'Illustration as full background', value: 'background' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'slanted',
+    }),
+    defineField({
+      name: 'heroEyebrow',
+      title: 'Hero — Eyebrow',
+      description: 'Small line above the heading, e.g. "OpenJCockpit / Delivery pipeline / AI".',
+      type: 'string',
+      group: 'hero',
+    }),
+    defineField({
       name: 'heroHeading',
       title: 'Hero — Heading',
       type: 'string',
@@ -58,7 +79,8 @@ export const homepageType = defineType({
               name: 'style',
               title: 'Style',
               type: 'string',
-              options: { list: ['Primary', 'Secondary', 'Ghost'], layout: 'radio' },
+              options: { list: ['Primary', 'Secondary', 'Ghost', 'Dark', 'Play'], layout: 'radio' },
+              description: 'Primary = orange · Secondary = text link · Ghost = underlined · Dark = navy · Play = round play icon',
               initialValue: 'Primary',
             }),
           ],
@@ -95,8 +117,21 @@ export const homepageType = defineType({
               validation: (Rule) => Rule.required(),
             }),
             defineField({
+              name: 'description',
+              title: 'Description',
+              type: 'text',
+              rows: 2,
+              description: 'One short sentence under the title.',
+            }),
+            defineField({
+              name: 'linkLabel',
+              title: 'Link text',
+              type: 'string',
+              description: 'E.g. "Meer over consultancy". Shown with an arrow at the bottom of the card.',
+            }),
+            defineField({
               name: 'image',
-              title: 'Background Image',
+              title: 'Image',
               type: 'image',
               options: { hotspot: true },
               validation: (Rule) => Rule.required(),
@@ -113,6 +148,91 @@ export const homepageType = defineType({
           preview: { select: { title: 'title', subtitle: 'url', media: 'image' } },
         },
       ],
+    }),
+
+    // ── Technology (dark OpenJCockpit band) ───────────────────────────────
+    defineField({ name: 'techEyebrow', title: 'Technology — Eyebrow', type: 'string', group: 'technology' }),
+    defineField({ name: 'techHeading', title: 'Technology — Heading', type: 'string', group: 'technology' }),
+    defineField({ name: 'techText', title: 'Technology — Text', type: 'text', rows: 2, group: 'technology' }),
+    defineField({
+      name: 'techPoints',
+      title: 'Technology — Check list',
+      type: 'array',
+      of: [{ type: 'string' }],
+      group: 'technology',
+    }),
+    defineField({
+      name: 'techButton',
+      title: 'Technology — Button',
+      type: 'object',
+      group: 'technology',
+      fields: [
+        defineField({ name: 'label', title: 'Label', type: 'string' }),
+        defineField({ name: 'url', title: 'Link', type: 'string' }),
+      ],
+    }),
+    defineField({
+      name: 'techImage',
+      title: 'Technology — Image',
+      description: 'Shown on the right; its left edge fades into the dark background.',
+      type: 'image',
+      options: { hotspot: true },
+      group: 'technology',
+      fields: [defineField({ name: 'alt', title: 'Alt Text', type: 'string' })],
+    }),
+
+    // ── Call to action (closing section) ──────────────────────────────────
+    defineField({ name: 'ctaHeading', title: 'Closing — Heading', type: 'string', group: 'cta' }),
+    defineField({
+      name: 'ctaColumns',
+      title: 'Closing — Columns',
+      type: 'array',
+      group: 'cta',
+      validation: (Rule) => Rule.max(2).warning('The design is made for 2 columns.'),
+      of: [
+        {
+          type: 'object',
+          name: 'ctaColumn',
+          title: 'Column',
+          fields: [
+            defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'string' }),
+            defineField({ name: 'text', title: 'Text', type: 'text', rows: 2 }),
+            defineField({ name: 'buttonLabel', title: 'Button label', type: 'string' }),
+            defineField({ name: 'buttonUrl', title: 'Button link', type: 'string' }),
+            defineField({
+              name: 'buttonStyle',
+              title: 'Button style',
+              type: 'string',
+              options: { list: ['Primary', 'Secondary'], layout: 'radio' },
+              initialValue: 'Primary',
+            }),
+          ],
+          preview: { select: { title: 'eyebrow', subtitle: 'buttonLabel' } },
+        },
+      ],
+    }),
+
+    // ── Expertise (photo section with the card links as buttons) ──────────
+    defineField({
+      name: 'expertiseHeading',
+      title: 'Expertise — Heading',
+      type: 'string',
+      group: 'expertise',
+    }),
+    defineField({
+      name: 'expertiseText',
+      title: 'Expertise — Text',
+      type: 'text',
+      rows: 3,
+      group: 'expertise',
+    }),
+    defineField({
+      name: 'expertiseImage',
+      title: 'Expertise — Background image',
+      description: 'Shown darkened and tinted blue behind the text. The buttons come from the Cards list.',
+      type: 'image',
+      options: { hotspot: true },
+      group: 'expertise',
     }),
 
     // ── Intro ─────────────────────────────────────────────────────────────
@@ -183,6 +303,9 @@ export const homepageType = defineType({
   groups: [
     { name: 'hero', title: 'Hero' },
     { name: 'cards', title: 'Cards' },
+    { name: 'technology', title: 'Technology' },
+    { name: 'cta', title: 'Closing' },
+    { name: 'expertise', title: 'Expertise' },
     { name: 'intro', title: 'Intro' },
     { name: 'sections', title: 'Sections' },
     { name: 'seo', title: 'SEO' },

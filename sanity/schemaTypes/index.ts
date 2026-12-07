@@ -7,6 +7,7 @@ import { blockContentType } from './objects/blockContent'
 // Singleton documents
 import { homepageType } from './documents/homepage'
 import { globalSettingsType } from './documents/globalSettings'
+import { consultancyPageType } from './documents/consultancyPage'
 
 // Collection documents
 import { serviceType } from './documents/service'
@@ -26,6 +27,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     // Singletons
     homepageType,
     globalSettingsType,
+    consultancyPageType,
 
     // Collections
     serviceType,

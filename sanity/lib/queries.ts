@@ -24,6 +24,8 @@ export const SETTINGS_QUERY = defineQuery(`
 // For now only the hero fields; intro and sections are added in later steps.
 export const HOMEPAGE_QUERY = defineQuery(`
   *[_id == "homepage"][0]{
+    heroLayout,
+    heroEyebrow,
     heroHeading,
     heroSubheading,
     heroImage{
@@ -42,10 +44,64 @@ export const HOMEPAGE_QUERY = defineQuery(`
       _key,
       title,
       url,
+      description,
+      linkLabel,
       image{
         alt,
         "url": asset->url
       }
-    }
+    },
+    techEyebrow,
+    techHeading,
+    techText,
+    techPoints,
+    techButton{ label, url },
+    techImage{
+      alt,
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height
+    },
+    ctaHeading,
+    ctaColumns[]{ _key, eyebrow, text, buttonLabel, buttonUrl, buttonStyle },
+    expertiseHeading,
+    expertiseText,
+    "expertiseImageUrl": expertiseImage.asset->url
+  }
+`)
+
+// Consultancy page singleton (/consultancy).
+export const CONSULTANCY_QUERY = defineQuery(`
+  *[_id == "consultancyPage"][0]{
+    heroLayout,
+    heroEyebrow,
+    heroHeading,
+    heroSubheading,
+    heroImage{
+      alt,
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height
+    },
+    heroButtons[]{ _key, label, url, style },
+    trustLabel,
+    expertiseEyebrow,
+    expertiseHeading,
+    expertiseCards[]{
+      _key, title, url, description, linkLabel, icon,
+      image{ alt, "url": asset->url }
+    },
+    approachEyebrow,
+    approachHeading,
+    approachText,
+    approachSteps[]{ _key, title, text, icon },
+    casesEyebrow,
+    casesHeading,
+    casesLink{ label, url },
+    cases[]{ _key, label, title, url, image{ alt, "url": asset->url } },
+    ctaHeading,
+    ctaText,
+    ctaButton{ label, url },
+    "ctaImageUrl": ctaImage.asset->url
   }
 `)

@@ -3,93 +3,192 @@ import Link from 'next/link'
 
 import type { HeroButton, Homepage } from '@/sanity/lib/types'
 
-type HomeHeroProps = Pick<Homepage, 'heroHeading' | 'heroSubheading' | 'heroImage' | 'heroButtons'>
+type HomeHeroProps = Pick<
+  Homepage,
+  'heroLayout' | 'heroEyebrow' | 'heroHeading' | 'heroSubheading' | 'heroImage' | 'heroButtons'
+>
 
-// The last word of the heading gets the teal→orange gradient
-// ("… en innovatie.") so editors don't need any special markup.
-function splitLastWord(text: string) {
+type ButtonStyle = NonNullable<HeroButton['style']>
+
+// Which part of the heading is teal:
+// - words between *asterisks*: "voor *complexe uitdagingen.*"
+// - otherwise the last word: "… met impact."
+function splitHighlight(text: string) {
+  const marked = text.match(/^(.*?)\*(.+?)\*(.*)$/)
+  if (marked) return { start: marked[1], highlight: marked[2], end: marked[3] }
+
   const index = text.trimEnd().lastIndexOf(' ')
-  if (index === -1) return { start: '', last: text }
-  return { start: text.slice(0, index + 1), last: text.slice(index + 1) }
+  if (index === -1) return { start: '', highlight: text, end: '' }
+  return { start: text.slice(0, index + 1), highlight: text.slice(index + 1), end: '' }
 }
 
-// Brand colours (primary = teal, secondary = orange) come from app/globals.css.
-// Primary: orange gradient with white text. The gradient ends in a darker
-// orange and the text is large + semibold so the white stays readable.
-const buttonStyles: Record<NonNullable<HeroButton['style']>, string> = {
-  Primary:
-    'bg-gradient-to-br from-secondary to-[#dc5f2a] text-white shadow-md shadow-secondary/30 hover:brightness-105',
-  Secondary: 'border border-white/40 text-foreground hover:border-white',
-  Ghost: 'text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:decoration-secondary',
+const buttonStyles: Record<ButtonStyle, string> = {
+  // Solid orange, almost square corners
+  Primary: 'rounded-sm bg-secondary px-6 py-3.5 text-white hover:brightness-110',
+  // Plain text link with an arrow
+  Secondary: 'py-3.5 text-foreground hover:text-accent',
+  Ghost: 'text-foreground underline decoration-accent decoration-2 underline-offset-4',
+  // Solid navy
+  Dark: 'rounded-md bg-foreground px-7 py-4 text-white hover:bg-foreground/85',
+  // Round play icon + label
+  Play: 'text-foreground hover:text-accent',
 }
 
-// Outlined "play" triangle shown before the label of Secondary buttons.
+const buttonArrow: Record<ButtonStyle, string | null> = {
+  Primary: '↗',
+  Secondary: '→',
+  Ghost: '↗',
+  Dark: '↗',
+  Play: null,
+}
+
 function PlayIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-      <path d="M7 4.5v15l12-7.5z" />
-    </svg>
+    <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-full border-2 border-current">
+      <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4" fill="currentColor">
+        <path d="M7 4.5v15l12-7.5z" />
+      </svg>
+    </span>
   )
 }
 
-export function HomeHero({ heroHeading, heroSubheading, heroImage, heroButtons }: HomeHeroProps) {
-  if (!heroHeading) return null
-
-  const { start, last } = splitLastWord(heroHeading)
+function HeroButtons({ buttons }: { buttons: HeroButton[] | null }) {
+  if (!buttons?.length) return null
 
   return (
-    <section className="overflow-hidden bg-background">
-      <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center 2xl:max-w-[min(94vw,2200px)] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:px-8 lg:py-12">
-        {/* Left: text. z-10 keeps it above the image, which overlaps this column. */}
-        <div className="relative z-10">
-          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.6rem] 2xl:text-[4.25rem]">
-            {start}
-            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              {last}
-            </span>
-          </h1>
+    <div className="mt-10 flex flex-wrap items-center gap-x-9 gap-y-4">
+      {buttons.map((button) => {
+        const style = button.style ?? 'Primary'
+        const arrow = buttonArrow[style]
+        return (
+          <Link
+            key={button._key}
+            href={button.url}
+            className={`inline-flex items-center gap-4 text-lg font-semibold transition ${buttonStyles[style]}`}
+          >
+            {style === 'Play' ? <PlayIcon /> : null}
+            {button.label}
+            {arrow ? <span aria-hidden="true">{arrow}</span> : null}
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
 
-          {heroSubheading ? (
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-300 sm:text-xl">
-              {heroSubheading}
-            </p>
-          ) : null}
+function Eyebrow({ text }: { text: string | null }) {
+  if (!text) return null
+  return (
+    <p className="mb-6 flex items-center gap-4 text-xs font-bold uppercase tracking-[0.2em] text-foreground">
+      <span aria-hidden="true" className="h-1 w-10 rounded-full bg-accent" />
+      {text}
+    </p>
+  )
+}
 
-          {heroButtons?.length ? (
-            <div className="mt-10 flex flex-wrap gap-4">
-              {heroButtons.map((button) => {
-                const style = button.style ?? 'Primary'
-                return (
-                  <Link
-                    key={button._key}
-                    href={button.url}
-                    className={`inline-flex items-center gap-3 rounded-full px-8 py-4 text-lg font-semibold transition ${buttonStyles[style]}`}
-                  >
-                    {/* Secondary: play icon before the label; others: arrow after it */}
-                    {style === 'Secondary' ? <PlayIcon /> : null}
-                    {button.label}
-                    {style === 'Secondary' ? null : <span aria-hidden="true">↗</span>}
-                  </Link>
-                )
-              })}
-            </div>
-          ) : null}
+export function HomeHero({ heroLayout, heroEyebrow, heroHeading, heroSubheading, heroImage, heroButtons }: HomeHeroProps) {
+  if (!heroHeading) return null
+
+  const { start, highlight, end } = splitHighlight(heroHeading)
+
+  // ── Layout "background": illustration behind the whole banner ──────────
+  if (heroLayout === 'background') {
+    return (
+      <section className="relative isolate overflow-hidden bg-[#f7f9fb]">
+        {/* Desktop: the illustration fills the banner; its left side is
+            plain background colour, so the text sits on top of it. */}
+        {heroImage?.url ? (
+          <div aria-hidden="true" className="absolute inset-0 -z-10 hidden lg:block">
+            <Image
+              src={heroImage.url}
+              alt=""
+              fill
+              sizes="100vw"
+              fetchPriority="high"
+              className="object-cover object-right"
+            />
+          </div>
+        ) : null}
+
+        <div className="mx-auto w-full max-w-[1360px] px-4 pb-10 pt-14 sm:px-6 lg:px-8 lg:pb-40 lg:pt-28 2xl:max-w-[min(94vw,2200px)]">
+          <div className="max-w-2xl">
+            <Eyebrow text={heroEyebrow} />
+            <h1 className="text-balance text-5xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+              {start}
+              <span className="font-semibold text-accent">{highlight}</span>
+              {end}
+            </h1>
+            {heroSubheading ? (
+              <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/70 sm:text-xl">{heroSubheading}</p>
+            ) : null}
+            <HeroButtons buttons={heroButtons} />
+          </div>
         </div>
 
-        {/* Right: the uploaded image, shown whole at its own proportions.
-            The slanted edge and purple curve are part of the image itself. */}
+        {/* Phones and tablets: illustration below the text */}
         {heroImage?.url ? (
+          <div className="relative aspect-[4/3] w-full lg:hidden">
+            <Image
+              src={heroImage.url}
+              alt={heroImage.alt ?? ''}
+              fill
+              sizes="100vw"
+              className="object-cover object-[78%_50%]"
+            />
+          </div>
+        ) : null}
+      </section>
+    )
+  }
+
+  // ── Layout "slanted" (default): photo on the right with a slanted edge ──
+  return (
+    <section className="relative isolate overflow-hidden bg-background">
+      {/* Desktop: photo on the right half with a slanted left edge and a
+          thin teal stripe along that edge. */}
+      {heroImage?.url ? (
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[58%] lg:block">
+          <div className="absolute inset-0 bg-accent [clip-path:polygon(24%_0,31%_0,7%_100%,0_100%)]" />
+          <div className="absolute inset-0 [clip-path:polygon(31%_0,100%_0,100%_100%,7%_100%)]">
+            <Image
+              src={heroImage.url}
+              alt=""
+              fill
+              sizes="58vw"
+              fetchPriority="high"
+              className="object-cover object-[70%_30%]"
+            />
+          </div>
+        </div>
+      ) : null}
+
+      <div className="mx-auto w-full max-w-[1360px] px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:py-28 2xl:max-w-[min(94vw,2200px)]">
+        <div className="max-w-xl">
+          <Eyebrow text={heroEyebrow} />
+          <h1 className="text-5xl font-bold leading-[1.04] tracking-tight text-foreground sm:text-6xl 2xl:text-7xl">
+            {start}
+            <span className="text-accent">{highlight}</span>
+            {end}
+          </h1>
+          {heroSubheading ? (
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/75">{heroSubheading}</p>
+          ) : null}
+          <HeroButtons buttons={heroButtons} />
+        </div>
+      </div>
+
+      {/* Phones and tablets: the photo below the text, full width */}
+      {heroImage?.url ? (
+        <div className="relative aspect-[4/3] w-full lg:hidden">
           <Image
             src={heroImage.url}
             alt={heroImage.alt ?? ''}
-            width={heroImage.width}
-            height={heroImage.height}
-            sizes="(min-width: 1024px) 65vw, 100vw"
-            fetchPriority="high"
-            className="h-auto w-full rounded-3xl"
+            fill
+            sizes="100vw"
+            className="object-cover object-[70%_30%]"
           />
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </section>
   )
 }

@@ -2,70 +2,66 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import type { HomeCard } from '@/sanity/lib/types'
+import { iconByName, iconForTitle } from './icons'
+import { SectionHeading } from './section-heading'
 
-// White panel at the bottom of the card with a curved top edge, plus a teal
-// swoosh rising to the bottom-right corner. preserveAspectRatio="none" lets
-// the shape stretch with the card width.
-function CardWave() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 400 110"
-      preserveAspectRatio="none"
-      className="absolute inset-x-0 bottom-0 h-[45%] w-full"
-    >
-      <defs>
-        <linearGradient id="card-swoosh" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="var(--color-primary)" stopOpacity="0" />
-          <stop offset="0.6" stopColor="var(--color-primary)" stopOpacity="0.9" />
-          <stop offset="1" stopColor="var(--color-primary)" />
-        </linearGradient>
-      </defs>
-      {/* White panel: flat on the left, curving up towards the top-right */}
-      <path d="M0 40 C140 40 230 46 300 28 C345 16 375 6 400 0 L400 110 L0 110 Z" fill="white" />
-      {/* Teal swoosh: thin in the middle, widening as it rises to the right edge */}
-      <path d="M170 110 C270 108 340 70 400 22 L400 52 C345 88 280 110 170 110 Z" fill="url(#card-swoosh)" />
-    </svg>
-  )
-}
-
+// White card: photo on top, then icon, title, short description and a
+// link text with an arrow. The whole card is clickable.
 function Card({ card }: { card: HomeCard }) {
   return (
     <Link
       href={card.url}
-      className="group relative block aspect-[8/5] overflow-hidden rounded-3xl bg-slate-200 shadow-lg ring-1 ring-black/5"
+      className="group flex flex-col overflow-hidden rounded-md bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg"
     >
-      {card.image?.url ? (
-        <Image
-          src={card.image.url}
-          alt={card.image.alt ?? ''}
-          fill
-          sizes="(min-width: 768px) 33vw, 100vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
-        />
-      ) : null}
+      <div className="relative aspect-[2/1] bg-slate-200">
+        {card.image?.url ? (
+          <Image
+            src={card.image.url}
+            alt={card.image.alt ?? ''}
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="object-cover transition duration-500 group-hover:scale-105"
+          />
+        ) : null}
+      </div>
 
-      <CardWave />
-
-      <h3 className="absolute bottom-5 left-6 text-2xl font-bold text-[#0b1736] sm:text-3xl">
-        {card.title}
-      </h3>
-
-      <span
-        aria-hidden="true"
-        className="absolute bottom-5 right-5 grid h-12 w-12 place-items-center rounded-full bg-primary text-lg text-white shadow-md transition group-hover:bg-secondary"
-      >
-        ↗
-      </span>
+      <div className="flex flex-1 flex-col px-8 pb-8 pt-6">
+        {/* Icon chosen in Sanity, otherwise picked from the title */}
+        <span className="text-accent">{iconByName(card.icon) ?? iconForTitle(card.title)}</span>
+        <h3 className="mt-3 text-2xl font-bold tracking-tight text-foreground">{card.title}</h3>
+        {card.description ? (
+          <p className="mt-3 leading-relaxed text-foreground/70">{card.description}</p>
+        ) : null}
+        {card.linkLabel ? (
+          <span className="mt-auto inline-flex items-center gap-3 pt-6 font-semibold text-foreground">
+            {card.linkLabel}
+            <span aria-hidden="true" className="transition group-hover:translate-x-1">
+              →
+            </span>
+          </span>
+        ) : null}
+      </div>
     </Link>
   )
 }
 
-export function HomeCards({ cards }: { cards: HomeCard[] | null }) {
+type HomeCardsProps = {
+  cards: HomeCard[] | null
+  // Optional heading above the cards (used on the consultancy page)
+  eyebrow?: string | null
+  heading?: string | null
+}
+
+export function HomeCards({ cards, eyebrow, heading }: HomeCardsProps) {
   if (!cards?.length) return null
 
   return (
-    <section className="mx-auto w-full max-w-[1360px] px-4 2xl:max-w-[min(94vw,2200px)] pb-16 pt-8 sm:px-6 lg:px-8 lg:pt-16">
+    <section className="mx-auto w-full max-w-[1360px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20 2xl:max-w-[min(94vw,2200px)]">
+      {eyebrow || heading ? (
+        <div className="mb-10">
+          <SectionHeading eyebrow={eyebrow} heading={heading} />
+        </div>
+      ) : null}
       <div className="grid gap-6 md:grid-cols-3">
         {cards.map((card) => (
           <Card key={card._key} card={card} />

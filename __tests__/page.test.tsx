@@ -7,6 +7,8 @@ afterEach(() => {
 });
 
 const hero = {
+  heroLayout: null,
+  heroEyebrow: null,
   heroHeading: "IT-expertise voor mens, business en innovatie.",
   heroSubheading: "Consultancy, talent en eigen software.",
   heroImage: null,
