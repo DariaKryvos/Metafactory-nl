@@ -1,8 +1,8 @@
 import { cacheLife, cacheTag } from 'next/cache'
 
 import { sanityFetch } from './live'
-import { CONSULTANCY_QUERY, HOMEPAGE_QUERY, SETTINGS_QUERY } from './queries'
-import type { ConsultancyPage, Homepage, SiteSettings } from './types'
+import { BLOG_POSTS_QUERY, CONSULTANCY_QUERY, HOMEPAGE_QUERY, SETTINGS_QUERY } from './queries'
+import type { BlogPost, ConsultancyPage, Homepage, SiteSettings } from './types'
 
 // Cached with Next.js Cache Components. <SanityLive /> revalidates the
 // returned tags when content is published, so edits show up right away;
@@ -39,4 +39,16 @@ export async function getConsultancyPage(): Promise<ConsultancyPage | null> {
   if (tags.length > 0) cacheTag(...tags)
 
   return data as ConsultancyPage | null
+}
+
+// Same caching pattern. All blog posts, newest first; the /blogs page does
+// the featuring, category filtering and pagination itself.
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: BLOG_POSTS_QUERY, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return (data ?? []) as BlogPost[]
 }

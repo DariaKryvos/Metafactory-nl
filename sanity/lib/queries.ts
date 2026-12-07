@@ -105,3 +105,19 @@ export const CONSULTANCY_QUERY = defineQuery(`
     "ctaImageUrl": ctaImage.asset->url
   }
 `)
+
+// All blog posts for /blogs, newest first. Reading time is estimated from
+// the body text (~5 characters per word, 200 words per minute).
+export const BLOG_POSTS_QUERY = defineQuery(`
+  *[_type == "post" && defined(slug.current)] | order(publishedAt desc){
+    _id,
+    title,
+    "slug": slug.current,
+    excerpt,
+    publishedAt,
+    "minutes": round(length(pt::text(body)) / 5 / 200),
+    coverImage{ alt, "url": asset->url },
+    categories[]->{ title, "slug": slug.current },
+    author->{ name, "photoUrl": photo.asset->url }
+  }
+`)

@@ -101,6 +101,20 @@ export type CaseItem = {
   image: { alt: string | null; url: string | null } | null
 }
 
+// One item of BLOG_POSTS_QUERY
+export type BlogPost = {
+  _id: string
+  title: string
+  slug: string
+  excerpt: string | null
+  publishedAt: string | null
+  // Estimated reading time; can be 0 for very short posts
+  minutes: number | null
+  coverImage: { alt: string | null; url: string | null } | null
+  categories: { title: string; slug: string }[] | null
+  author: { name: string; photoUrl: string | null } | null
+}
+
 export type LinkValue = { label: string | null; url: string | null } | null
 
 export type ConsultancyPage = Pick<
