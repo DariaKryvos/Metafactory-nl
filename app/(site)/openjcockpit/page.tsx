@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { HeroButtons, OpenSource, Phases, ResultsStrip } from '@/components/openjcockpit'
+import { Differentiators, HeroButtons, OpenSource, Phases, ResultsStrip } from '@/components/openjcockpit'
 import { PageHero } from '@/components/page-hero'
 import { SplitCta } from '@/components/split-cta'
 
@@ -32,6 +32,7 @@ export default function OpenJCockpitPage() {
         <HeroButtons />
       </PageHero>
       <ResultsStrip />
+      <Differentiators />
       <OpenSource />
       <Phases />
       <SplitCta

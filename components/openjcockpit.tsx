@@ -1,6 +1,6 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
+import { DemoRequest } from './demo-request'
 import { ChipIcon } from './icons'
 
 // Building blocks of /openjcockpit: hero buttons, feature strip, open source
@@ -47,12 +47,11 @@ function GitHubIcon() {
 export function HeroButtons() {
   return (
     <>
-      <Link
-        href="/contact"
-        className="inline-flex items-center gap-3 rounded bg-foreground px-6 py-3.5 font-semibold text-background transition hover:bg-foreground/85"
-      >
-        Plan een demo <ArrowUpRight />
-      </Link>
+      {/* Opens the demo request popup */}
+      <DemoRequest
+        label="Plan een demo"
+        className="inline-flex cursor-pointer items-center gap-3 rounded bg-foreground px-6 py-3.5 font-semibold text-background transition hover:bg-foreground/85"
+      />
       <a
         href={GITHUB_URL}
         target="_blank"
@@ -134,40 +133,154 @@ export function ResultsStrip() {
   )
 }
 
+// ── Differentiators ─────────────────────────────────────────────────────
+
+function CompassIcon({ className }: { className?: string }) {
+  return (
+    <LineIcon className={className}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="m15.5 8.5-2 5-5 2 2-5z" />
+    </LineIcon>
+  )
+}
+
+// Radar / control tower
+function RadarIcon({ className }: { className?: string }) {
+  return (
+    <LineIcon className={className}>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <path d="M12 12 18 6" />
+      <circle cx="12" cy="12" r="0.8" />
+    </LineIcon>
+  )
+}
+
+const differentiators = [
+  {
+    Icon: ServerIcon,
+    title: 'Digitale soevereiniteit',
+    text: 'Volledig self-hosted. Je data, code en processen blijven binnen je eigen beveiligde omgeving.',
+  },
+  {
+    Icon: ChipIcon,
+    title: 'Vrijheid in AI-modellen',
+    text: 'Kies en host je eigen AI-modellen, zonder verplichte afhankelijkheid van externe AI-aanbieders.',
+  },
+  {
+    Icon: SlidersIcon,
+    title: 'Flexibele autonomie',
+    text: 'Van volledig handmatig tot volledig autonoom. Jij bepaalt waar, wanneer en hoe AI wordt ingezet.',
+  },
+  {
+    Icon: CompassIcon,
+    title: 'Projectbewuste AI',
+    text: 'AI die je project en context leert kennen en doelgericht naar het gewenste resultaat werkt.',
+  },
+  {
+    Icon: RadarIcon,
+    title: 'Geen chatbot, maar een control tower',
+    text: 'Orkestreer het volledige ontwikkelproces vanuit één centrale omgeving, zonder eindeloze prompts.',
+  },
+  {
+    Icon: ShieldIcon,
+    title: 'Voor kritieke omgevingen',
+    text: 'Ontworpen voor organisaties, overheden en defensie waar veiligheid, onafhankelijkheid en controle essentieel zijn.',
+  },
+]
+
+export function Differentiators() {
+  return (
+    <Container className="py-14 lg:py-20">
+      <Eyebrow>Waarom OpenJCockpit</Eyebrow>
+      <h2 className="mt-4 max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl">
+        Wat OpenJCockpit onderscheidt.
+      </h2>
+
+      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {differentiators.map(({ Icon, title, text }) => (
+          <li key={title} className="rounded-xl border border-foreground/10 bg-white p-7 shadow-sm">
+            <span className="grid h-12 w-12 place-items-center rounded-lg bg-accent/10 text-accent">
+              <Icon className="h-7 w-7" />
+            </span>
+            <h3 className="mt-5 text-lg font-bold leading-snug text-foreground">{title}</h3>
+            <p className="mt-2 leading-relaxed text-foreground/70">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </Container>
+  )
+}
+
 // ── Open source ─────────────────────────────────────────────────────────
 
+const openSourcePoints = ['Broncode volledig inzichtelijk', 'Zelf aan de slag en aanpassen', 'Bijdragen via GitHub']
+
+// Dark band with the official OpenJCockpit logo on a soft teal glow.
 export function OpenSource() {
   return (
-    <Container className="grid items-center gap-10 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
-      <div>
-        <Eyebrow>Open source</Eyebrow>
-        <h2 className="mt-4 text-4xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl">
-          OpenJCockpit is open source.
-        </h2>
-        <p className="mt-5 max-w-lg text-lg leading-relaxed text-foreground/75">
-          Ben je benieuwd hoe OpenJCockpit werkt? Wil je er zelf mee aan de slag, of bijdragen aan de ontwikkeling?
-          Bekijk de code op GitHub.
-        </p>
-        <a
-          href={GITHUB_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-flex items-center gap-3 rounded bg-foreground px-6 py-3.5 font-semibold text-background transition hover:bg-foreground/85"
-        >
-          <GitHubIcon /> Bekijk op GitHub <ArrowUpRight />
-        </a>
-      </div>
-      <div className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-foreground/10">
-        <Image
-          src="/images/openjcockpit-logo.png"
-          alt="OpenJCockpit: een piloot in de cockpit, met het OpenJCockpit-logo"
-          width={1000}
-          height={568}
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="h-auto w-full"
-        />
-      </div>
-    </Container>
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#0b2a31] to-[#041a1c] text-white">
+      {/* Faint teal glow behind the logo */}
+      <div aria-hidden="true" className="absolute -right-24 top-1/2 -z-10 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-accent/20 blur-3xl" />
+
+      <Container className="grid items-center gap-12 py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-24">
+        <div>
+          <p className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-accent">
+            <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
+            Open source
+          </p>
+          <h2 className="mt-4 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
+            OpenJCockpit is <span className="text-accent">open source.</span>
+          </h2>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">
+            Ben je benieuwd hoe OpenJCockpit werkt? Wil je er zelf mee aan de slag, of bijdragen aan de ontwikkeling?
+            Bekijk de code op GitHub.
+          </p>
+
+          <ul className="mt-7 space-y-3">
+            {openSourcePoints.map((point) => (
+              <li key={point} className="flex items-center gap-3 text-white/90">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+                {point}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-9 inline-flex items-center gap-3 rounded bg-white px-6 py-3.5 font-semibold text-[#0b2a31] transition hover:bg-white/90"
+          >
+            <GitHubIcon /> Bekijk op GitHub <ArrowUpRight />
+          </a>
+        </div>
+
+        <div className="flex flex-col items-center">
+          {/* Official OpenJCockpit logo (pilot + wordmark) on a white card */}
+          <div className="w-full max-w-md overflow-hidden rounded-2xl bg-white p-4 shadow-2xl ring-1 ring-white/10">
+            <Image
+              src="/images/openjcockpit-logo.png"
+              alt="OpenJCockpit: een piloot in de cockpit, met het OpenJCockpit-logo"
+              width={1000}
+              height={568}
+              sizes="(min-width: 1024px) 448px, 90vw"
+              className="h-auto w-full"
+            />
+          </div>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-mono text-sm text-white/70 transition hover:border-accent hover:text-white"
+          >
+            <GitHubIcon /> github.com/OpenJCockpit
+          </a>
+        </div>
+      </Container>
+    </section>
   )
 }
 
