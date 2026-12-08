@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { Eyebrow } from './eyebrow'
+
 // Full-width closing section used on /over-ons and /openjcockpit (same look
 // as the /blogs footer): light teal panel with the text on the left, photo
 // on the right behind a slanted edge with a dark blue overlay.
@@ -39,10 +41,7 @@ export function SplitCta({ eyebrow, heading, text, button, image }: SplitCtaProp
 
       <div className="mx-auto grid w-full max-w-[1360px] px-4 sm:px-6 lg:grid-cols-2 lg:px-8 2xl:max-w-[min(94vw,2200px)]">
         <div className="py-14 lg:py-20 lg:pr-16">
-          <p className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-foreground">
-            <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
-            {eyebrow}
-          </p>
+          <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">{heading}</h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-foreground/75">{text}</p>
           <Link

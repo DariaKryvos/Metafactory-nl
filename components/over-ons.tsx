@@ -2,21 +2,13 @@ import Image from 'next/image'
 
 import { urlFor } from '@/sanity/lib/image'
 import type { TeamMember } from '@/sanity/lib/types'
+import { Eyebrow } from './eyebrow'
 import { CodeIcon, LayersIcon, PeopleIcon } from './icons'
 import { PageHero } from './page-hero'
 import { SplitCta } from './split-cta'
 
 // Building blocks of /over-ons: hero, three pillars, team grid and the
 // "nieuwe collega" banner.
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-foreground">
-      <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
-      {children}
-    </p>
-  )
-}
 
 // Wrapper with the site's standard content width
 function Container({ className = '', children }: { className?: string; children: React.ReactNode }) {

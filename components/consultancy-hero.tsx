@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import type { ConsultancyPage } from '@/sanity/lib/types'
+import { Eyebrow } from './eyebrow'
 import { HeroVideo } from './hero-video'
 
 // Consultancy hero in the same style as /werken-bij: light grey background,
@@ -74,10 +75,7 @@ export function ConsultancyHero({ heroEyebrow, heroHeading, heroSubheading, hero
       <div className="mx-auto w-full max-w-[1360px] px-4 pb-14 pt-14 sm:px-6 lg:px-8 lg:py-28 2xl:max-w-[min(94vw,2200px)]">
         <div className="max-w-xl">
           {heroEyebrow ? (
-            <p className="flex items-center gap-5 text-xs font-semibold uppercase tracking-[0.22em] text-foreground/70">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent/70" />
-              {heroEyebrow}
-            </p>
+            <Eyebrow>{heroEyebrow}</Eyebrow>
           ) : null}
           <h1 className="mt-8 text-5xl font-medium leading-[1.08] tracking-tight text-foreground sm:text-6xl">
             {start}

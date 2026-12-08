@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import type { HeroButton, Homepage } from '@/sanity/lib/types'
+import { Eyebrow as SharedEyebrow } from './eyebrow'
 
 type HomeHeroProps = Pick<
   Homepage,
@@ -79,10 +80,7 @@ function HeroButtons({ buttons }: { buttons: HeroButton[] | null }) {
 function Eyebrow({ text }: { text: string | null }) {
   if (!text) return null
   return (
-    <p className="mb-6 flex items-center gap-4 text-xs font-bold uppercase tracking-[0.2em] text-foreground">
-      <span aria-hidden="true" className="h-1 w-10 rounded-full bg-accent" />
-      {text}
-    </p>
+    <SharedEyebrow className="mb-6">{text}</SharedEyebrow>
   )
 }
 

@@ -1,4 +1,5 @@
 import { ContactDialog } from '@/components/contact-dialog'
+import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { SanityLive } from '@/sanity/lib/live'
 
@@ -9,6 +10,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <>
       <SiteHeader />
       <main className="flex flex-1 flex-col">{children}</main>
+      <SiteFooter />
       {/* "Plan een gesprek" popup; opens for every link to /contact */}
       <ContactDialog />
       <SanityLive />

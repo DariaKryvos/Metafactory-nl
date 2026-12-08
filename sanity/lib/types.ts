@@ -187,3 +187,31 @@ export type TeamMember = {
     hotspot: { x: number; y: number; width: number; height: number } | null
   } | null
 }
+
+// One item of CASES_QUERY
+export type CaseCard = {
+  _id: string
+  title: string
+  slug: string
+  client: string
+  shortDescription: string | null
+  tags: string[] | null
+  coverImage: { alt: string | null; url: string | null } | null
+}
+
+// CASE_QUERY
+export type CaseDetail = CaseCard & {
+  images: { _key: string; alt: string | null; caption: string | null; url: string | null }[] | null
+  challengeTitle: string | null
+  challengeText: string | null
+  quote: {
+    text: string | null
+    name: string | null
+    role: string | null
+    photo: { alt: string | null; url: string | null } | null
+  } | null
+  resultTitle: string | null
+  resultText: string | null
+  highlights: { _key: string; title: string; text: string | null }[] | null
+  others: CaseCard[]
+}

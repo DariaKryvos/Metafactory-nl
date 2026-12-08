@@ -3,6 +3,8 @@
 import Image from 'next/image'
 import { useId, useRef, useState } from 'react'
 
+import { Eyebrow } from './eyebrow'
+
 // "Plan een demo" button that opens a popup with a short demo request form.
 // There is no form backend yet: on submit the visitor's e-mail program opens
 // with a pre-filled message to DEMO_EMAIL, and the popup shows a thank-you.
@@ -95,10 +97,7 @@ export function DemoRequest({ label = 'Plan een demo', className }: { label?: st
 
           {/* Left: short pitch with the official OpenJCockpit logo */}
           <div className="flex flex-col bg-[#e9f5f5] p-8 sm:p-10">
-            <p className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-accent">
-              <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
-              OpenJCockpit
-            </p>
+            <Eyebrow>OpenJCockpit</Eyebrow>
             <h2 id={titleId} className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight">
               Ervaar <span className="text-accent">OpenJCockpit.</span>
             </h2>

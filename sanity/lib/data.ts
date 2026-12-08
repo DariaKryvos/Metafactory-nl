@@ -4,6 +4,9 @@ import { client } from './client'
 import { sanityFetch } from './live'
 import {
   BLOG_POSTS_QUERY,
+  CASE_QUERY,
+  CASE_SLUGS_QUERY,
+  CASES_QUERY,
   CONSULTANCY_QUERY,
   HOMEPAGE_QUERY,
   POST_QUERY,
@@ -16,6 +19,8 @@ import {
 } from './queries'
 import type {
   BlogPost,
+  CaseCard,
+  CaseDetail,
   ConsultancyPage,
   Homepage,
   PostDetail,
@@ -125,4 +130,29 @@ export async function getTeam(): Promise<TeamMember[]> {
   if (tags.length > 0) cacheTag(...tags)
 
   return (data ?? []) as TeamMember[]
+}
+
+// Same caching pattern. Case studies for /cases.
+export async function getCases(): Promise<CaseCard[]> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: CASES_QUERY, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return (data ?? []) as CaseCard[]
+}
+
+export async function getCaseSlugs(): Promise<string[]> {
+  return client.fetch<string[]>(CASE_SLUGS_QUERY, {}, { perspective: 'published', useCdn: false })
+}
+
+export async function getCase(slug: string): Promise<CaseDetail | null> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: CASE_QUERY, params: { slug }, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return data as CaseDetail | null
 }

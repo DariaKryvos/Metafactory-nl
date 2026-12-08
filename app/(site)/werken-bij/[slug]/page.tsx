@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { Eyebrow } from '@/components/eyebrow'
 import { RichText } from '@/components/rich-text'
 import { OpenApplication } from '@/components/werken-bij'
 import { getVacancy, getVacancySlugs } from '@/sanity/lib/data'
@@ -52,10 +53,7 @@ export default async function VacancyPage({ params }: PageProps<'/werken-bij/[sl
           <Link href="/werken-bij#vacatures" className="text-sm font-medium text-foreground/70 hover:text-accent">
             ← Alle vacatures
           </Link>
-          <p className="mt-8 flex items-center gap-5 text-xs font-semibold uppercase tracking-[0.22em] text-foreground/70">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent/70" />
-            Vacature
-          </p>
+          <Eyebrow className="mt-8">Vacature</Eyebrow>
           <h1 className="mt-5 text-4xl font-medium leading-[1.1] tracking-tight text-foreground sm:text-5xl">
             {vacancy.title}
           </h1>

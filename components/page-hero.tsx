@@ -1,5 +1,7 @@
 import Image from 'next/image'
 
+import { Eyebrow } from './eyebrow'
+
 // Hero for inner pages (Over ons, Blogs): light grey background, photo on
 // the right fading into it, orange corner accent. On phones the photo sits
 // below the text.
@@ -55,10 +57,7 @@ export function PageHero({
 
       <div className="mx-auto w-full max-w-[1360px] px-4 pb-14 pt-12 sm:px-6 lg:px-8 lg:py-24 2xl:max-w-[min(94vw,2200px)]">
         <div className="max-w-xl">
-          <p className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-foreground">
-            <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
-            {eyebrow}
-          </p>
+          <Eyebrow>{eyebrow}</Eyebrow>
           <h1 className="mt-7 text-5xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl">
             {heading}
             {highlight ? (

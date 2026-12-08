@@ -1,6 +1,7 @@
 import Image from 'next/image'
 
 import { DemoRequest } from './demo-request'
+import { Eyebrow } from './eyebrow'
 import { ChipIcon } from './icons'
 
 // Building blocks of /openjcockpit: hero buttons, feature strip, open source
@@ -14,15 +15,6 @@ function Container({ className = '', children }: { className?: string; children:
     <div className={`mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8 2xl:max-w-[min(94vw,2200px)] ${className}`}>
       {children}
     </div>
-  )
-}
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-foreground">
-      <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
-      {children}
-    </p>
   )
 }
 
@@ -225,10 +217,7 @@ export function OpenSource() {
 
       <Container className="grid items-center gap-12 py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-24">
         <div>
-          <p className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-accent">
-            <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
-            Open source
-          </p>
+          <Eyebrow tone="light">Open source</Eyebrow>
           <h2 className="mt-4 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl">
             OpenJCockpit is <span className="text-accent">open source.</span>
           </h2>

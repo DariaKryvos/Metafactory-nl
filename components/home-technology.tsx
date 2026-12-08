@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import type { Homepage } from '@/sanity/lib/types'
+import { Eyebrow } from './eyebrow'
 import { CheckCircleIcon, LayersIcon } from './icons'
 
 type HomeTechnologyProps = Pick<
@@ -60,10 +61,7 @@ export function HomeTechnology({ techEyebrow, techHeading, techText, techPoints,
       <div className="mx-auto w-full max-w-[1360px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24 2xl:max-w-[min(94vw,2200px)]">
         <div className="max-w-md">
           {techEyebrow ? (
-            <p className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/85">
-              <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
-              {techEyebrow}
-            </p>
+            <Eyebrow tone="light">{techEyebrow}</Eyebrow>
           ) : null}
           <h2 className="mt-5 text-5xl font-bold tracking-tight sm:text-6xl">
             {start}

@@ -217,3 +217,45 @@ export const TEAM_QUERY = defineQuery(`
     photo{ alt, asset, crop, hotspot, "url": asset->url }
   }
 `)
+
+// Case studies for /cases, in "Display Order".
+export const CASES_QUERY = defineQuery(`
+  *[_type == "caseStudy" && defined(slug.current)] | order(order asc, client asc){
+    _id,
+    title,
+    "slug": slug.current,
+    client,
+    shortDescription,
+    tags,
+    coverImage{ alt, "url": asset->url }
+  }
+`)
+
+export const CASE_SLUGS_QUERY = defineQuery(`
+  *[_type == "caseStudy" && defined(slug.current)].slug.current
+`)
+
+// One case for /cases/[slug], plus the other cases for "Meer cases".
+export const CASE_QUERY = defineQuery(`
+  *[_type == "caseStudy" && slug.current == $slug][0]{
+    _id,
+    title,
+    "slug": slug.current,
+    client,
+    shortDescription,
+    tags,
+    coverImage{ alt, "url": asset->url },
+    images[]{ _key, alt, caption, "url": asset->url },
+    challengeTitle,
+    challengeText,
+    quote{ text, name, role, photo{ alt, "url": asset->url } },
+    resultTitle,
+    resultText,
+    highlights[]{ _key, title, text },
+    "others": *[_type == "caseStudy" && slug.current != $slug && defined(slug.current)]
+      | order(order asc, client asc){
+      _id, title, "slug": slug.current, client, shortDescription, tags,
+      coverImage{ alt, "url": asset->url }
+    }
+  }
+`)
