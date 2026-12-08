@@ -36,7 +36,9 @@ export const teamMemberType = defineType({
       title: 'Photo',
       type: 'image',
       options: { hotspot: true },
-      validation: (Rule) => Rule.required().error('A photo is required.'),
+      // Warning, not error: new colleagues can be published before their
+      // photo is ready; the website then shows their initials.
+      validation: (Rule) => Rule.required().warning('Add a photo when available.'),
       fields: [
         defineField({
           name: 'alt',

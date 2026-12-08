@@ -3,7 +3,7 @@ import { Suspense } from 'react'
 
 import { BlogCta } from '@/components/blog-cta'
 import { CategoryTabs, FeaturedPost, PostGrid } from '@/components/blog-overview'
-import { HomeHero } from '@/components/home-hero'
+import { PageHero } from '@/components/page-hero'
 import { getBlogPosts } from '@/sanity/lib/data'
 
 export const metadata: Metadata = {
@@ -21,13 +21,13 @@ const LATEST_COUNT = 6
 export default function BlogsPage(props: PageProps<'/blogs'>) {
   return (
     <>
-      <HomeHero
-        heroLayout="slanted"
-        heroEyebrow="Blogs"
-        heroHeading="Kennis, inzichten en *praktijkervaring.*"
-        heroSubheading="Diepgaande artikelen over software engineering, AI en moderne software-ontwikkeling, geschreven door onze experts."
-        heroImage={{ url: '/images/blog-hero.jpg', alt: 'Developers van MetaFactory aan het werk', width: 1500, height: 1000 }}
-        heroButtons={null}
+      <PageHero
+        eyebrow="Blogs"
+        heading="Kennis, inzichten en"
+        highlight="praktijkervaring."
+        text="Diepgaande artikelen over software engineering, AI en moderne software-ontwikkeling, geschreven door onze experts."
+        image={{ src: '/images/blog-hero.jpg', alt: 'Developers van MetaFactory aan het werk' }}
+        imagePosition="60% 40%"
       />
 
       {/* Reading searchParams is request-time data, so it must sit inside Suspense */}

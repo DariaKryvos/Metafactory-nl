@@ -1,8 +1,29 @@
 import { cacheLife, cacheTag } from 'next/cache'
 
+import { client } from './client'
 import { sanityFetch } from './live'
-import { BLOG_POSTS_QUERY, CONSULTANCY_QUERY, HOMEPAGE_QUERY, SETTINGS_QUERY } from './queries'
-import type { BlogPost, ConsultancyPage, Homepage, SiteSettings } from './types'
+import {
+  BLOG_POSTS_QUERY,
+  CONSULTANCY_QUERY,
+  HOMEPAGE_QUERY,
+  POST_QUERY,
+  POST_SLUGS_QUERY,
+  SETTINGS_QUERY,
+  TEAM_QUERY,
+  VACANCIES_QUERY,
+  VACANCY_QUERY,
+  VACANCY_SLUGS_QUERY,
+} from './queries'
+import type {
+  BlogPost,
+  ConsultancyPage,
+  Homepage,
+  PostDetail,
+  SiteSettings,
+  TeamMember,
+  VacancyDetail,
+  VacancyListItem,
+} from './types'
 
 // Cached with Next.js Cache Components. <SanityLive /> revalidates the
 // returned tags when content is published, so edits show up right away;
@@ -51,4 +72,57 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
   if (tags.length > 0) cacheTag(...tags)
 
   return (data ?? []) as BlogPost[]
+}
+
+// Same caching pattern. Active vacancies, newest first.
+export async function getVacancies(): Promise<VacancyListItem[]> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: VACANCIES_QUERY, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return (data ?? []) as VacancyListItem[]
+}
+
+// Slugs for generateStaticParams. Uses the plain client: this runs at build
+// time, outside a request, where live updates don't apply.
+export async function getPostSlugs(): Promise<string[]> {
+  return client.fetch<string[]>(POST_SLUGS_QUERY, {}, { perspective: 'published', useCdn: false })
+}
+
+export async function getVacancySlugs(): Promise<string[]> {
+  return client.fetch<string[]>(VACANCY_SLUGS_QUERY, {}, { perspective: 'published', useCdn: false })
+}
+
+// Same caching pattern as above, per slug. Return null for unknown slugs.
+export async function getPost(slug: string): Promise<PostDetail | null> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: POST_QUERY, params: { slug }, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return data as PostDetail | null
+}
+
+export async function getVacancy(slug: string): Promise<VacancyDetail | null> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: VACANCY_QUERY, params: { slug }, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return data as VacancyDetail | null
+}
+
+// Same caching pattern. Team members for /over-ons, in display order.
+export async function getTeam(): Promise<TeamMember[]> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: TEAM_QUERY, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return (data ?? []) as TeamMember[]
 }

@@ -1,0 +1,62 @@
+import Image from 'next/image'
+
+// Hero for inner pages (Over ons, Blogs): light grey background, photo on
+// the right fading into it, orange corner accent. On phones the photo sits
+// below the text.
+
+type PageHeroProps = {
+  eyebrow: string
+  // Heading text before the teal part, and the teal part itself
+  heading: string
+  highlight?: string
+  text: string
+  image: { src: string; alt: string }
+  // CSS object-position for the desktop photo (default: right edge)
+  imagePosition?: string
+}
+
+export function PageHero({ eyebrow, heading, highlight, text, image, imagePosition = 'right' }: PageHeroProps) {
+  return (
+    <section className="relative isolate overflow-hidden bg-[#eef0f1]">
+      {/* Desktop: photo on the right, fading into the background */}
+      <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[66%] lg:block">
+        <Image
+          src={image.src}
+          alt=""
+          fill
+          sizes="66vw"
+          fetchPriority="high"
+          className="object-cover"
+          style={{ objectPosition: imagePosition }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#eef0f1] from-5% via-[#eef0f1]/40 via-35% to-transparent to-65%" />
+        {/* Orange corner accent */}
+        <div className="absolute bottom-0 right-0 h-20 w-20 bg-secondary [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
+      </div>
+
+      <div className="mx-auto w-full max-w-[1360px] px-4 pb-14 pt-12 sm:px-6 lg:px-8 lg:py-24 2xl:max-w-[min(94vw,2200px)]">
+        <div className="max-w-xl">
+          <p className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-foreground">
+            <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
+            {eyebrow}
+          </p>
+          <h1 className="mt-7 text-5xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl">
+            {heading}
+            {highlight ? (
+              <>
+                {' '}
+                <span className="text-accent">{highlight}</span>
+              </>
+            ) : null}
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-foreground/80">{text}</p>
+        </div>
+      </div>
+
+      {/* Phones and tablets: photo below the text */}
+      <div className="relative aspect-[2/1] w-full lg:hidden">
+        <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover" />
+      </div>
+    </section>
+  )
+}

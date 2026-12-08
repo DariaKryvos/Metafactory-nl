@@ -121,3 +121,99 @@ export const BLOG_POSTS_QUERY = defineQuery(`
     author->{ name, "photoUrl": photo.asset->url }
   }
 `)
+
+// Open vacancies for /werken-bij, newest first. Hidden when "Active Vacancy"
+// is unchecked. isNew = published in the last 30 days ("NIEUW" badge).
+export const VACANCIES_QUERY = defineQuery(`
+  *[_type == "vacancy" && isActive != false && defined(slug.current)]
+    | order(publishedAt desc, title asc){
+    _id,
+    title,
+    "slug": slug.current,
+    location,
+    employmentType,
+    shortDescription,
+    applicationUrl,
+    "isNew": defined(publishedAt)
+      && dateTime(publishedAt + "T00:00:00Z") > dateTime(now()) - 60 * 60 * 24 * 30
+  }
+`)
+
+// Rich text with images resolved to a URL + size, for <RichText />.
+const BODY_FIELDS = `
+  body[]{
+    ...,
+    _type == "image" => {
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height
+    }
+  }
+`
+
+// Slugs for generateStaticParams (published documents only).
+export const POST_SLUGS_QUERY = defineQuery(`
+  *[_type == "post" && defined(slug.current)].slug.current
+`)
+
+// One blog post for /blogs/[slug], plus the 3 newest other posts.
+export const POST_QUERY = defineQuery(`
+  *[_type == "post" && slug.current == $slug][0]{
+    _id,
+    title,
+    "slug": slug.current,
+    excerpt,
+    publishedAt,
+    "minutes": round(length(pt::text(body)) / 5 / 200),
+    coverImage{ alt, "url": asset->url },
+    categories[]->{ title, "slug": slug.current },
+    author->{ name, "photoUrl": photo.asset->url, bio },
+    ${BODY_FIELDS},
+    "related": *[_type == "post" && slug.current != $slug && defined(slug.current)]
+      | order(publishedAt desc)[0...3]{
+      _id,
+      title,
+      "slug": slug.current,
+      excerpt,
+      publishedAt,
+      "minutes": round(length(pt::text(body)) / 5 / 200),
+      coverImage{ alt, "url": asset->url },
+      categories[]->{ title, "slug": slug.current },
+      author->{ name, "photoUrl": photo.asset->url }
+    }
+  }
+`)
+
+export const VACANCY_SLUGS_QUERY = defineQuery(`
+  *[_type == "vacancy" && isActive != false && defined(slug.current)].slug.current
+`)
+
+// One active vacancy for /werken-bij/[slug].
+export const VACANCY_QUERY = defineQuery(`
+  *[_type == "vacancy" && isActive != false && slug.current == $slug][0]{
+    _id,
+    title,
+    "slug": slug.current,
+    department,
+    location,
+    employmentType,
+    shortDescription,
+    requirements,
+    applicationUrl,
+    closingDate,
+    ${BODY_FIELDS}
+  }
+`)
+
+// Team for /over-ons, in "Display Order".
+export const TEAM_QUERY = defineQuery(`
+  *[_type == "teamMember"] | order(order asc, name asc){
+    _id,
+    name,
+    "slug": slug.current,
+    role,
+    bio,
+    linkedIn,
+    photo{ alt, asset, crop, hotspot, "url": asset->url }
+  }
+`)

@@ -52,7 +52,7 @@ function ClockIcon() {
   )
 }
 
-function PostMeta({ post }: { post: BlogPost }) {
+export function PostMeta({ post }: { post: BlogPost }) {
   const date = formatDate(post.publishedAt)
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[13px] text-foreground/70">

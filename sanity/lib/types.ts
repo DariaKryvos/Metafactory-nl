@@ -138,3 +138,52 @@ export type ConsultancyPage = Pick<
   ctaButton: LinkValue
   ctaImageUrl: string | null
 }
+
+// One item of VACANCIES_QUERY
+export type VacancyListItem = {
+  _id: string
+  title: string
+  slug: string
+  location: string | null
+  employmentType: 'Full-time' | 'Part-time' | 'Freelance / Contract' | 'Internship' | null
+  shortDescription: string | null
+  applicationUrl: string | null
+  isNew: boolean
+}
+
+// Portable Text as returned with BODY_FIELDS (images carry url + size).
+// Typed loosely on purpose; <RichText /> handles the block shapes.
+export type RichTextValue = Array<{ _type: string; _key: string; [key: string]: unknown }>
+
+// POST_QUERY
+export type PostDetail = BlogPost & {
+  author: { name: string; photoUrl: string | null; bio: string | null } | null
+  body: RichTextValue | null
+  related: BlogPost[]
+}
+
+// VACANCY_QUERY
+export type VacancyDetail = Omit<VacancyListItem, 'isNew'> & {
+  department: string | null
+  requirements: string[] | null
+  closingDate: string | null
+  body: RichTextValue | null
+}
+
+// One item of TEAM_QUERY
+export type TeamMember = {
+  _id: string
+  name: string
+  slug: string
+  role: string
+  bio: string | null
+  linkedIn: string | null
+  // asset/crop/hotspot are passed to urlFor() so Studio crops are applied
+  photo: {
+    alt: string | null
+    url: string
+    asset: { _ref: string; _type: 'reference' }
+    crop: { top: number; bottom: number; left: number; right: number } | null
+    hotspot: { x: number; y: number; width: number; height: number } | null
+  } | null
+}
