@@ -9,13 +9,32 @@ type PageHeroProps = {
   // Heading text before the teal part, and the teal part itself
   heading: string
   highlight?: string
-  text: string
+  // Put the teal part on its own line instead of after a space
+  highlightOnNewLine?: boolean
+  // One paragraph, or several (each string becomes a paragraph)
+  text: string | string[]
+  // Optional bold line after the text (e.g. a tagline)
+  tagline?: string
   image: { src: string; alt: string }
   // CSS object-position for the desktop photo (default: right edge)
   imagePosition?: string
+  // Optional buttons below the text
+  children?: React.ReactNode
 }
 
-export function PageHero({ eyebrow, heading, highlight, text, image, imagePosition = 'right' }: PageHeroProps) {
+export function PageHero({
+  eyebrow,
+  heading,
+  highlight,
+  highlightOnNewLine,
+  text,
+  tagline,
+  image,
+  imagePosition = 'right',
+  children,
+}: PageHeroProps) {
+  const paragraphs = Array.isArray(text) ? text : [text]
+
   return (
     <section className="relative isolate overflow-hidden bg-[#eef0f1]">
       {/* Desktop: photo on the right, fading into the background */}
@@ -44,12 +63,18 @@ export function PageHero({ eyebrow, heading, highlight, text, image, imagePositi
             {heading}
             {highlight ? (
               <>
-                {' '}
+                {highlightOnNewLine ? <br /> : ' '}
                 <span className="text-accent">{highlight}</span>
               </>
             ) : null}
           </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-foreground/80">{text}</p>
+          {paragraphs.map((paragraph, index) => (
+            <p key={index} className={`${index === 0 ? 'mt-6' : 'mt-4'} max-w-lg text-lg leading-relaxed text-foreground/80`}>
+              {paragraph}
+            </p>
+          ))}
+          {tagline ? <p className="mt-5 max-w-lg text-lg font-semibold text-foreground">{tagline}</p> : null}
+          {children ? <div className="mt-9 flex flex-wrap items-center gap-4">{children}</div> : null}
         </div>
       </div>
 

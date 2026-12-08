@@ -1,21 +1,13 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
 import { urlFor } from '@/sanity/lib/image'
 import type { TeamMember } from '@/sanity/lib/types'
 import { CodeIcon, LayersIcon, PeopleIcon } from './icons'
 import { PageHero } from './page-hero'
+import { SplitCta } from './split-cta'
 
 // Building blocks of /over-ons: hero, three pillars, team grid and the
 // "nieuwe collega" banner.
-
-function ArrowUpRight({ className = 'h-4 w-4' }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
-      <path d="M7 17 17 7M8 7h9v9" />
-    </svg>
-  )
-}
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -157,45 +149,20 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
 
 // ── Join footer ─────────────────────────────────────────────────────────
 
-// Full-width closing section, same layout as the closing section on /blogs:
-// light teal panel with the text on the left, tinted photo on the right
-// behind a slanted edge.
+// Closing section (shared look with /blogs and /openjcockpit)
 export function JoinBanner() {
   return (
-    <section className="relative isolate mt-8 overflow-hidden bg-[#e9f5f5]">
-      {/* Desktop: blue-tinted photo on the right half, slanted left edge */}
-      <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[58%] lg:block [clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]">
-        <Image src="/images/over-ons-team.jpg" alt="" fill sizes="58vw" className="object-cover object-[70%_45%]" />
-        {/* Same blue overlay as the /blogs footer photo (blog-cta.tsx) */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0b2a31] via-[#0b2a31]/90 to-[#0b2a31]/60" />
-      </div>
-
-      <Container className="grid lg:grid-cols-2">
-        <div className="py-14 lg:py-20 lg:pr-16">
-          <p className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-foreground">
-            <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
-            Werken bij
-          </p>
-          <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
-            Word jij onze nieuwe collega?
-          </h2>
-          <p className="mt-4 max-w-md text-lg leading-relaxed text-foreground/75">
-            Wat je uitdaging ook is: samen bouwen we snel betrouwbare oplossingen die precies passen bij het doel.
-          </p>
-          <Link
-            href="/werken-bij"
-            className="mt-8 inline-flex items-center gap-3 rounded-sm bg-secondary px-6 py-3 font-semibold text-white transition hover:brightness-110"
-          >
-            Kom ook bij het team <ArrowUpRight />
-          </Link>
-        </div>
-      </Container>
-
-      {/* Phones and tablets: blue-tinted photo below the text */}
-      <div className="relative aspect-[16/9] w-full lg:hidden">
-        <Image src="/images/over-ons-team.jpg" alt="Collega's van MetaFactory aan het werk op kantoor" fill sizes="100vw" className="object-cover object-[65%_45%]" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#0b2a31] via-[#0b2a31]/90 to-[#0b2a31]/60" />
-      </div>
-    </section>
+    <SplitCta
+      eyebrow="Werken bij"
+      heading="Word jij onze nieuwe collega?"
+      text="Wat je uitdaging ook is: samen bouwen we snel betrouwbare oplossingen die precies passen bij het doel."
+      button={{ label: 'Kom ook bij het team', href: '/werken-bij' }}
+      image={{
+        src: '/images/over-ons-team.jpg',
+        alt: "Collega's van MetaFactory aan het werk op kantoor",
+        position: '70% 45%',
+        mobilePosition: '65% 45%',
+      }}
+    />
   )
 }
