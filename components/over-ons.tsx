@@ -157,27 +157,21 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
 
 // ── Join footer ─────────────────────────────────────────────────────────
 
-// Full-width closing section, same style as the closing section on /blogs
-// but mirrored: darkened photo on the left behind a slanted edge, light teal
-// panel with the text on the right.
+// Full-width closing section, same layout as the closing section on /blogs:
+// light teal panel with the text on the left, tinted photo on the right
+// behind a slanted edge.
 export function JoinBanner() {
   return (
     <section className="relative isolate mt-8 overflow-hidden bg-[#e9f5f5]">
-      {/* Phones and tablets: darkened photo above the text */}
-      <div className="relative aspect-[16/9] w-full lg:hidden">
-        <Image src="/images/over-ons-collega.jpg" alt="Collega van MetaFactory aan het werk op kantoor" fill sizes="100vw" className="object-cover object-[30%_20%]" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[#0b2a31]/55" />
-      </div>
-
-      {/* Desktop: darkened photo on the left half, slanted right edge */}
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 -z-10 hidden w-[58%] lg:block [clip-path:polygon(0_0,100%_0,84%_100%,0_100%)]">
-        <Image src="/images/over-ons-collega.jpg" alt="" fill sizes="58vw" className="object-cover object-[30%_20%]" />
-        {/* Same overlay as the /blogs footer, mirrored: darkest at the slanted edge */}
-        <div className="absolute inset-0 bg-gradient-to-l from-[#0b2a31] via-[#0b2a31]/90 to-[#0b2a31]/60" />
+      {/* Desktop: blue-tinted photo on the right half, slanted left edge */}
+      <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[58%] lg:block [clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]">
+        <Image src="/images/over-ons-team.jpg" alt="" fill sizes="58vw" className="object-cover object-[70%_45%]" />
+        {/* Same blue overlay as the /blogs footer photo (blog-cta.tsx) */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0b2a31] via-[#0b2a31]/90 to-[#0b2a31]/60" />
       </div>
 
       <Container className="grid lg:grid-cols-2">
-        <div className="py-14 lg:col-start-2 lg:py-20 lg:pl-32">
+        <div className="py-14 lg:py-20 lg:pr-16">
           <p className="flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-foreground">
             <span aria-hidden="true" className="h-0.5 w-10 bg-accent" />
             Werken bij
@@ -196,6 +190,12 @@ export function JoinBanner() {
           </Link>
         </div>
       </Container>
+
+      {/* Phones and tablets: blue-tinted photo below the text */}
+      <div className="relative aspect-[16/9] w-full lg:hidden">
+        <Image src="/images/over-ons-team.jpg" alt="Collega's van MetaFactory aan het werk op kantoor" fill sizes="100vw" className="object-cover object-[65%_45%]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#0b2a31] via-[#0b2a31]/90 to-[#0b2a31]/60" />
+      </div>
     </section>
   )
 }

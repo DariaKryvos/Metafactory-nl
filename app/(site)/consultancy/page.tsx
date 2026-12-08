@@ -4,9 +4,17 @@ import { ApproachSteps } from '@/components/approach-steps'
 import { CaseGrid } from '@/components/case-grid'
 import { ClientLogos } from '@/components/client-logos'
 import { CtaBanner } from '@/components/cta-banner'
+import { ConsultancyHero } from '@/components/consultancy-hero'
 import { HomeCards } from '@/components/home-cards'
-import { HomeHero } from '@/components/home-hero'
 import { getConsultancyPage } from '@/sanity/lib/data'
+
+// Background video for the hero (files in public/videos; converted from the
+// office recording to H.264 MP4, no audio). Set to null to show the hero
+// photo from the Studio instead.
+const HERO_VIDEO: { src: string; poster: string } | null = {
+  src: '/videos/consultancy.mp4',
+  poster: '/videos/consultancy-poster.jpg',
+}
 
 export const metadata: Metadata = {
   title: 'Consultancy | MetaFactory',
@@ -29,7 +37,7 @@ export default async function ConsultancyPage() {
 
   return (
     <>
-      <HomeHero {...page} />
+      <ConsultancyHero {...page} video={HERO_VIDEO} />
       <ClientLogos label={page.trustLabel} />
       <HomeCards cards={page.expertiseCards} eyebrow={page.expertiseEyebrow} heading={page.expertiseHeading} />
       <ApproachSteps
