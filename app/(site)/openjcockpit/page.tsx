@@ -28,6 +28,7 @@ export default function OpenJCockpitPage() {
         tagline="Jouw infrastructuur. Jouw modellen. Jouw regels."
         image={{ src: '/images/openjcockpit-hero.jpg', alt: 'Het team van MetaFactory werkt met OpenJCockpit op kantoor' }}
         imagePosition="40% 45%"
+        video="/videos/consultancy.mp4"
       >
         <HeroButtons />
       </PageHero>

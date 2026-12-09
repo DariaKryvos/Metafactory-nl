@@ -11,11 +11,14 @@ export function HeroVideo({
   poster,
   playbackRate = 0.75,
   className = '',
+  style,
 }: {
   src: string
   poster?: string
   playbackRate?: number
   className?: string
+  // e.g. { objectPosition: '40% 45%' } to choose which part stays in view
+  style?: React.CSSProperties
 }) {
   const ref = useRef<HTMLVideoElement>(null)
 
@@ -51,6 +54,7 @@ export function HeroVideo({
       preload="none"
       aria-hidden="true"
       className={className}
+      style={style}
       onLoadedMetadata={(e) => {
         // playbackRate resets when the source loads
         e.currentTarget.playbackRate = playbackRate

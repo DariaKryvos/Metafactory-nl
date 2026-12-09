@@ -1,10 +1,11 @@
 import Image from 'next/image'
 
 import { Eyebrow } from './eyebrow'
+import { HeroVideo } from './hero-video'
 
-// Hero for inner pages (Over ons, Blogs): light grey background, photo on
-// the right fading into it, orange corner accent. On phones the photo sits
-// below the text.
+// Hero for inner pages (Over ons, Blogs, OpenJCockpit…): light grey
+// background, photo or video on the right fading into it, orange corner
+// accent. On phones the photo/video sits below the text.
 
 type PageHeroProps = {
   eyebrow: string
@@ -17,9 +18,12 @@ type PageHeroProps = {
   text: string | string[]
   // Optional bold line after the text (e.g. a tagline)
   tagline?: string
+  // Photo; also the poster while a video loads
   image: { src: string; alt: string }
-  // CSS object-position for the desktop photo (default: right edge)
+  // CSS object-position for the desktop photo/video (default: right edge)
   imagePosition?: string
+  // Optional background video instead of the photo (slowed down, lightened)
+  video?: string
   // Optional buttons below the text
   children?: React.ReactNode
 }
@@ -33,23 +37,37 @@ export function PageHero({
   tagline,
   image,
   imagePosition = 'right',
+  video,
   children,
 }: PageHeroProps) {
   const paragraphs = Array.isArray(text) ? text : [text]
 
   return (
     <section className="relative isolate overflow-hidden bg-[#eef0f1]">
-      {/* Desktop: photo on the right, fading into the background */}
+      {/* Desktop: photo or video on the right, fading into the background */}
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[66%] lg:block">
-        <Image
-          src={image.src}
-          alt=""
-          fill
-          sizes="66vw"
-          fetchPriority="high"
-          className="object-cover"
-          style={{ objectPosition: imagePosition }}
-        />
+        {video ? (
+          <>
+            <HeroVideo
+              src={video}
+              poster={image.src}
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: imagePosition }}
+            />
+            {/* Same light white wash as the Consultancy video, left side only */}
+            <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent to-50%" />
+          </>
+        ) : (
+          <Image
+            src={image.src}
+            alt=""
+            fill
+            sizes="66vw"
+            fetchPriority="high"
+            className="object-cover"
+            style={{ objectPosition: imagePosition }}
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-r from-[#eef0f1] from-5% via-[#eef0f1]/40 via-35% to-transparent to-65%" />
         {/* Orange corner accent */}
         <div className="absolute bottom-0 right-0 h-20 w-20 bg-secondary [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
@@ -77,9 +95,13 @@ export function PageHero({
         </div>
       </div>
 
-      {/* Phones and tablets: photo below the text */}
+      {/* Phones and tablets: photo or video below the text */}
       <div className="relative aspect-[2/1] w-full lg:hidden">
-        <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover" />
+        {video ? (
+          <HeroVideo src={video} poster={image.src} className="absolute inset-0 h-full w-full object-cover" />
+        ) : (
+          <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover" />
+        )}
       </div>
     </section>
   )
