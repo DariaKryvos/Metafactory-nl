@@ -194,3 +194,4 @@ The project follows the **DTAP** street (Development → Test → Acceptance →
 Every environment needs the variables from [Environment variables](#environment-variables), with `NEXT_PUBLIC_SANITY_DATASET` set per stage (`acceptance` or `production`). CI reads the Sanity values from GitHub repository variables and secrets (see `.github/workflows/ci.yml`).
 
 > **Status:** CI on pull requests is in place. Setting up the hosting, the `acceptance` branch and dataset, and branch protection is the next step. Until then, changes go from Development straight to `main`.
+# Metafactory-nl
