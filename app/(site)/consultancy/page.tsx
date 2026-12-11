@@ -38,7 +38,7 @@ export default async function ConsultancyPage() {
   return (
     <>
       <ConsultancyHero {...page} video={HERO_VIDEO} />
-      <ClientLogos label={page.trustLabel} />
+      <ClientLogos />
       <HomeCards cards={page.expertiseCards} eyebrow={page.expertiseEyebrow} heading={page.expertiseHeading} />
       <ApproachSteps
         eyebrow={page.approachEyebrow}

@@ -28,6 +28,7 @@ export default function BlogsPage(props: PageProps<'/blogs'>) {
         text="Diepgaande artikelen over software engineering, AI en moderne software-ontwikkeling, geschreven door onze experts."
         image={{ src: '/images/blog-hero.jpg', alt: 'Developers van MetaFactory aan het werk' }}
         imagePosition="60% 40%"
+        tall
       />
 
       {/* Reading searchParams is request-time data, so it must sit inside Suspense */}

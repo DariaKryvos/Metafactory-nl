@@ -29,6 +29,7 @@ export function OverOnsHero() {
       highlight="team."
       text="Een bijzondere mix van professionals, thuis in softwareontwikkeling, operational excellence, gebruikersgerichte aanpak en co-creatie."
       image={{ src: '/images/over-ons-hero.png', alt: 'Het MetaFactory team in overleg op kantoor' }}
+      tall
     />
   )
 }
@@ -147,14 +148,15 @@ export function JoinBanner() {
     <SplitCta
       eyebrow="Werken bij"
       heading="Word jij onze nieuwe collega?"
-      text="Wat je uitdaging ook is: samen bouwen we snel betrouwbare oplossingen die precies passen bij het doel."
+      text="Samen bouwen we aan slimme software met impact."
       button={{ label: 'Kom ook bij het team', href: '/werken-bij' }}
       image={{
         src: '/images/over-ons-team.jpg',
         alt: "Collega's van MetaFactory aan het werk op kantoor",
-        position: '70% 45%',
+        position: '60% 65%',
         mobilePosition: '65% 45%',
       }}
+      photoStyle="natural"
     />
   )
 }

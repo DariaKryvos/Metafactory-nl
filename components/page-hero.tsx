@@ -24,6 +24,8 @@ type PageHeroProps = {
   imagePosition?: string
   // Optional background video instead of the photo (slowed down, lightened)
   video?: string
+  // Taller banner on desktop (text stays vertically centred)
+  tall?: boolean
   // Optional buttons below the text
   children?: React.ReactNode
 }
@@ -38,12 +40,15 @@ export function PageHero({
   image,
   imagePosition = 'right',
   video,
+  tall,
   children,
 }: PageHeroProps) {
   const paragraphs = Array.isArray(text) ? text : [text]
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#eef0f1]">
+    <section
+      className={`relative isolate overflow-hidden bg-[#eef0f1] ${tall ? 'lg:flex lg:min-h-[min(720px,80vh)] lg:items-center' : ''}`}
+    >
       {/* Desktop: photo or video on the right, fading into the background */}
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[66%] lg:block">
         {video ? (

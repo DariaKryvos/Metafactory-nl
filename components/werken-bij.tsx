@@ -40,7 +40,8 @@ function SproutIcon({ className }: { className?: string }) {
 
 export function WerkenBijHero({ vacancyCount }: { vacancyCount: number }) {
   return (
-    <section className="relative isolate overflow-hidden bg-[#eef0f1]">
+    // Same tall desktop height as the PageHero `tall` option (Cases, Blogs, Over ons)
+    <section className="relative isolate overflow-hidden bg-[#eef0f1] lg:flex lg:min-h-[min(720px,80vh)] lg:items-center">
       {/* Desktop: photo on the right, fading into the background on the left */}
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[72%] lg:block">
         <Image
