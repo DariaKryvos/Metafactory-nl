@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
+
+import { SHOW_BLOGS } from '@/components/features'
 
 import { BlogCta } from '@/components/blog-cta'
 import { CategoryTabs, FeaturedPost, PostGrid } from '@/components/blog-overview'
@@ -19,6 +22,9 @@ const LATEST_COUNT = 6
 // ?categorie=<slug>. Single page, no pagination. Hero and closing banner
 // text is fixed for now.
 export default function BlogsPage(props: PageProps<'/blogs'>) {
+  // Blogs are switched off for now (components/features.ts)
+  if (!SHOW_BLOGS) notFound()
+
   return (
     <>
       <PageHero

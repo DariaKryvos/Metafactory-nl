@@ -8,6 +8,7 @@ import { blockContentType } from './objects/blockContent'
 import { homepageType } from './documents/homepage'
 import { globalSettingsType } from './documents/globalSettings'
 import { consultancyPageType } from './documents/consultancyPage'
+import { blogPageType } from './documents/blogPage'
 
 // Collection documents
 import { serviceType } from './documents/service'
@@ -28,6 +29,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     homepageType,
     globalSettingsType,
     consultancyPageType,
+    blogPageType,
 
     // Collections
     serviceType,

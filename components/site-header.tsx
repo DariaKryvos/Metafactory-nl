@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { getSettings } from '@/sanity/lib/data'
+import { isVisibleLink } from './features'
 import { MainNav } from './main-nav'
 import { ThemeToggle } from './theme-toggle'
 
@@ -43,7 +44,7 @@ export async function SiteHeader() {
 
         {/* Right side: menu, then the call-to-action button */}
         <div className="ml-auto flex items-center gap-3 xl:gap-12">
-          <MainNav items={settings?.navigation ?? []} />
+          <MainNav items={(settings?.navigation ?? []).filter((item) => isVisibleLink(item.url))} />
           <ThemeToggle className="order-first xl:order-none" />
 
           {/* Orange outline button; fills orange on hover */}

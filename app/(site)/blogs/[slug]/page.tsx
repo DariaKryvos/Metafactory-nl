@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 
 import { BlogCta } from '@/components/blog-cta'
 import { PostGrid, PostMeta } from '@/components/blog-overview'
+import { SHOW_BLOGS } from '@/components/features'
 import { RichText } from '@/components/rich-text'
 import { getPost, getPostSlugs } from '@/sanity/lib/data'
 
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<'/blogs/[slug]'>): 
 // /blogs/[slug] — one article from Sanity (Blog → Posts).
 export default async function BlogPostPage({ params }: PageProps<'/blogs/[slug]'>) {
   const post = await getPost((await params).slug)
-  if (!post) notFound()
+  if (!post || !SHOW_BLOGS) notFound()
 
   const category = post.categories?.[0]
 

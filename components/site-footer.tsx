@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { getSettings } from '@/sanity/lib/data'
+import { isVisibleLink } from './features'
 import { FooterPhoto } from './footer-photo'
 
 // Site footer, shown on every page (see app/(site)/layout.tsx): logo (the
@@ -24,7 +25,7 @@ const columns = [
       { label: 'Over MetaFactory', href: '/over-ons' },
       { label: 'Werken bij', href: '/werken-bij' },
       { label: 'Blogs', href: '/blogs' },
-    ],
+    ].filter((link) => isVisibleLink(link.href)),
   },
 ]
 
