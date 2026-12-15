@@ -2,24 +2,23 @@ import Image from 'next/image'
 
 // Strip of client logos that scrolls horizontally, in a loop.
 // Logo files live in /public/logos/clients: official files from Wikimedia
-// Commons or the client's own website. `tone` makes coloured logos match the
-// dark ones (brightness-0 turns a logo fully dark). The Rijksoverheid logo
-// (Financiën) keeps its blue ribbon.
-// Dark mode: every logo is inverted so it shows light on the dark band;
-// logos without a tone also get hue-rotate-180, which brings the blue of the
-// ribbons and NATO back after the inversion.
+// Commons or the client's own website. All logos show in their own colours.
+// Dark mode: every logo is inverted so it shows light on the dark band, and
+// hue-rotate-180 brings the original colours (hues) back after the inversion.
 // width/height are the SVG's own proportions. `size` is the height on screen
 // (the width follows), tuned per logo so they look equally big.
-const clients: { name: string; src: string; width: number; height: number; size: string; tone?: string }[] = [
+const clients: { name: string; src: string; width: number; height: number; size: string }[] = [
   { name: 'Mazda', src: '/logos/clients/mazda-dark.svg', width: 2490, height: 601, size: 'h-9' },
   { name: 'NATO', src: '/logos/clients/nato-dark.svg', width: 259, height: 129, size: 'h-16' },
   { name: 'Ministerie van Financiën', src: '/logos/clients/financien.png', width: 612, height: 227, size: 'h-20' },
-  { name: 'Eneco', src: '/logos/clients/eneco.svg', width: 152, height: 66, size: 'h-12', tone: 'brightness-0' },
-  { name: 'Fairwise', src: '/logos/clients/fairwise.png', width: 200, height: 85, size: 'h-12', tone: 'brightness-0' },
-  { name: 'Stellantis', src: '/logos/clients/stellantis.svg', width: 1180, height: 250, size: 'h-8', tone: 'brightness-0' },
-  { name: 'Hukx', src: '/logos/clients/hukx.svg', width: 329, height: 67, size: 'h-7', tone: 'brightness-0' },
-  { name: 'Verosol', src: '/logos/clients/verosol.png', width: 218, height: 48, size: 'h-6', tone: 'brightness-0' },
-  { name: 'Keysight', src: '/logos/clients/keysight.svg', width: 441, height: 110, size: 'h-9', tone: 'brightness-0' },
+  { name: 'Eneco', src: '/logos/clients/eneco.svg', width: 152, height: 66, size: 'h-12' },
+  { name: 'Fairwise', src: '/logos/clients/fairwise.png', width: 200, height: 85, size: 'h-12' },
+  { name: 'Stellantis', src: '/logos/clients/stellantis.svg', width: 1180, height: 250, size: 'h-8' },
+  { name: 'Hukx', src: '/logos/clients/hukx.svg', width: 329, height: 67, size: 'h-7' },
+  { name: 'Verosol', src: '/logos/clients/verosol.png', width: 218, height: 48, size: 'h-6' },
+  { name: 'Keysight', src: '/logos/clients/keysight.svg', width: 441, height: 110, size: 'h-9' },
+  { name: 'Belastingdienst', src: '/logos/clients/belastingdienst.svg', width: 635, height: 353, size: 'h-20' },
+  { name: 'Payter', src: '/logos/clients/payter.png', width: 853, height: 201, size: 'h-8' },
 ]
 
 // One "row" repeats the logos a few times so it is wider than the screen.
@@ -39,7 +38,7 @@ function Row({ hidden = false }: { hidden?: boolean }) {
             width={client.width}
             height={client.height}
             unoptimized
-            className={`h-full w-auto opacity-80 transition hover:opacity-100 dark:invert ${client.tone ?? 'dark:hue-rotate-180'}`}
+            className="h-full w-auto dark:invert dark:hue-rotate-180"
           />
         </li>
       ))}

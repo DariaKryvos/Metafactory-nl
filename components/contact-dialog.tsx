@@ -4,14 +4,17 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useId, useRef, useState } from 'react'
 
+import { sendRequest } from '@/app/actions/send-request'
+
 // "Plan een gesprek": MetaFactory contact form with contact details.
 // - <ContactPanel> is the content (logo, steps, contact details, form). It is
 //   used on the /contact page and inside the popup.
 // - <ContactDialog> is rendered once in the site layout and opens the panel
 //   as a popup for every click on a link to /contact. If JavaScript isn't
 //   ready yet, the link simply goes to the /contact page.
-// There is no form backend yet: on submit the visitor's e-mail program opens
-// with a pre-filled message to CONTACT_EMAIL.
+// On submit the form is sent by the server (app/actions/send-request.ts) as
+// an e-mail to info@metafactory.nl; the visitor's own e-mail program is not
+// used.
 
 const CONTACT_EMAIL = 'info@metafactory.nl'
 const TRIGGER_SELECTOR = 'a[href="/contact"]'
@@ -76,13 +79,6 @@ const steps = [
 const fieldClass =
   'mt-1.5 w-full rounded-md border border-foreground/15 bg-card px-3.5 py-2.5 font-normal text-foreground outline-none transition placeholder:text-foreground/40 focus:border-accent focus:ring-2 focus:ring-accent/25'
 
-function formatDate(value: string) {
-  if (!value) return ''
-  return new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(
-    new Date(`${value}T12:00:00`),
-  )
-}
-
 // ── Panel (page + popup) ────────────────────────────────────────────────
 
 export function ContactPanel({
@@ -98,6 +94,8 @@ export function ContactPanel({
 }) {
   const pathname = usePathname()
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [topic, setTopic] = useState(initialTopic ?? topicForPath(pathname))
   const dateRef = useRef<HTMLInputElement>(null)
 
@@ -107,29 +105,15 @@ export function ContactPanel({
     if (dateRef.current) dateRef.current.min = new Date().toISOString().slice(0, 10)
   }, [])
 
-  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const value = (key: string) => String(data.get(key) ?? '').trim()
-
-    const subject = `Gesprek aanvragen – ${value('organisation')}`
-    const body = [
-      'Hallo MetaFactory,',
-      '',
-      'Ik wil graag een gesprek inplannen.',
-      '',
-      `Naam: ${value('name')}`,
-      `E-mail: ${value('email')}`,
-      `Organisatie: ${value('organisation')}`,
-      `Onderwerp: ${value('topic')}`,
-      value('date') ? `Voorkeursdatum: ${formatDate(value('date'))}` : null,
-      value('message') ? `\nBericht:\n${value('message')}` : null,
-    ]
-      .filter((line) => line !== null)
-      .join('\n')
-
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    if (sending) return
+    setSending(true)
+    setFailed(false)
+    const result = await sendRequest('gesprek', Object.fromEntries(new FormData(event.currentTarget)))
+    setSending(false)
+    if (result.ok) setSent(true)
+    else setFailed(true)
   }
 
   return (
@@ -215,12 +199,7 @@ export function ContactPanel({
           <div className="flex h-full flex-col justify-center py-10">
             <p className="text-3xl font-bold tracking-tight">Bedankt!</p>
             <p className="mt-3 leading-relaxed text-foreground/75">
-              Je e-mailprogramma is geopend met je aanvraag. Verstuur het bericht en we nemen snel contact met je op.
-              Lukt dat niet? Mail ons direct op{' '}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-accent underline underline-offset-4">
-                {CONTACT_EMAIL}
-              </a>{' '}
-              of bel {PHONE.label}.
+              We hebben je aanvraag ontvangen en nemen zo snel mogelijk contact met je op om een moment in te plannen.
             </p>
             {onClose ? (
               <button
@@ -272,11 +251,25 @@ export function ContactPanel({
               <textarea name="message" rows={3} placeholder="Waar wil je het graag over hebben?" className={`${fieldClass} resize-y`} />
             </label>
 
+            {/* Hidden from people; spam bots fill it in (checked on the server) */}
+            <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+            {failed ? (
+              <p role="alert" className="rounded-md bg-secondary/10 px-4 py-3 text-sm text-foreground">
+                Versturen is niet gelukt. Probeer het opnieuw, mail ons op{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-accent underline underline-offset-4">
+                  {CONTACT_EMAIL}
+                </a>{' '}
+                of bel {PHONE.label}.
+              </p>
+            ) : null}
+
             <button
               type="submit"
-              className="mt-2 inline-flex items-center gap-3 rounded-md bg-secondary px-7 py-3.5 font-semibold text-white transition hover:brightness-110"
+              disabled={sending}
+              className="mt-2 inline-flex items-center gap-3 rounded-md bg-secondary px-7 py-3.5 font-semibold text-white transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
             >
-              Plan een gesprek <span aria-hidden="true">↗</span>
+              {sending ? 'Versturen…' : 'Plan een gesprek'} <span aria-hidden="true">↗</span>
             </button>
           </form>
         )}
