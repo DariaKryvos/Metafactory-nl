@@ -191,7 +191,7 @@ export function Differentiators() {
 
       <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {differentiators.map(({ Icon, title, text }) => (
-          <li key={title} className="rounded-xl border border-foreground/10 bg-white p-7 shadow-sm">
+          <li key={title} className="rounded-xl border border-foreground/10 bg-card p-7 shadow-sm">
             <span className="grid h-12 w-12 place-items-center rounded-lg bg-accent/10 text-accent">
               <Icon className="h-7 w-7" />
             </span>

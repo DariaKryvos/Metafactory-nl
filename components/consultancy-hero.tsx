@@ -40,7 +40,7 @@ function Media({ video, image, sizes, priority }: {
       <HeroVideo
         src={video.src}
         poster={video.poster ?? image?.url}
-        className="absolute inset-0 h-full w-full object-cover object-[60%_50%]"
+        className="absolute inset-0 h-full w-full object-cover object-[60%_50%] dark:opacity-60"
       />
     )
   }
@@ -63,13 +63,13 @@ export function ConsultancyHero({ heroEyebrow, heroHeading, heroSubheading, hero
   const [primary, ...secondary] = heroButtons ?? []
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#eef0f1]">
+    <section className="relative isolate overflow-hidden bg-surface">
       {/* Desktop: media on the right, lightened and fading into the background */}
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[64%] lg:block">
         <Media video={video} image={heroImage} sizes="64vw" priority />
         {/* White wash: lighter towards the right so the right side stays clear */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent to-50%" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#eef0f1] from-5% via-[#eef0f1]/40 via-30% to-transparent to-55%" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent to-50% dark:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-r from-surface from-5% via-surface/40 via-30% to-transparent to-55%" />
       </div>
 
       <div className="mx-auto w-full max-w-[1360px] px-4 pb-14 pt-14 sm:px-6 lg:px-8 lg:py-28 2xl:max-w-[min(94vw,2200px)]">
@@ -91,7 +91,7 @@ export function ConsultancyHero({ heroEyebrow, heroHeading, heroSubheading, hero
               {primary ? (
                 <Link
                   href={primary.url}
-                  className="inline-flex items-center gap-3 rounded bg-foreground px-6 py-3.5 font-semibold text-white transition hover:bg-foreground/85"
+                  className="inline-flex items-center gap-3 rounded bg-foreground px-6 py-3.5 font-semibold text-background transition hover:bg-foreground/85"
                 >
                   {primary.label} <ArrowUpRight />
                 </Link>

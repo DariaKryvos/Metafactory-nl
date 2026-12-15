@@ -160,7 +160,7 @@ export function CategoryTabs({ categories, active }: { categories: BlogCategoryT
     `inline-flex items-center gap-2 whitespace-nowrap rounded-md border px-4 py-2.5 text-sm font-medium transition ${
       isActive
         ? 'border-accent bg-accent/10 text-foreground'
-        : 'border-foreground/15 bg-white text-foreground hover:border-accent'
+        : 'border-foreground/15 bg-card text-foreground hover:border-accent'
     }`
 
   return (

@@ -9,7 +9,7 @@ const buttonStyles = {
   // Solid orange, same as the other "Plan een gesprek" buttons
   Primary: 'bg-secondary text-white hover:brightness-110',
   // Neutral outline, same as the other secondary buttons
-  Secondary: 'border border-foreground/20 bg-white text-foreground hover:border-accent hover:text-accent',
+  Secondary: 'border border-foreground/20 bg-card text-foreground hover:border-accent hover:text-accent',
 }
 
 // Closing section: heading on the left, two columns with a button each
@@ -19,7 +19,7 @@ export function HomeCta({ ctaHeading, ctaColumns }: HomeCtaProps) {
   if (!ctaHeading) return null
 
   return (
-    <section className="bg-[#e9f5f5]">
+    <section className="bg-surface-teal">
       <div className="mx-auto grid w-full max-w-[1360px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_1fr_1fr] lg:items-center lg:gap-0 lg:px-8 lg:py-20 2xl:max-w-[min(94vw,2200px)]">
         <h2 className="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:pr-12">{ctaHeading}</h2>
 

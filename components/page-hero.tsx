@@ -47,7 +47,7 @@ export function PageHero({
 
   return (
     <section
-      className={`relative isolate overflow-hidden bg-[#eef0f1] ${tall ? 'lg:flex lg:min-h-[min(720px,80vh)] lg:items-center' : ''}`}
+      className={`relative isolate overflow-hidden bg-surface ${tall ? 'lg:flex lg:min-h-[min(720px,80vh)] lg:items-center' : ''}`}
     >
       {/* Desktop: photo or video on the right, fading into the background */}
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[66%] lg:block">
@@ -56,11 +56,11 @@ export function PageHero({
             <HeroVideo
               src={video}
               poster={image.src}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover dark:opacity-60"
               style={{ objectPosition: imagePosition }}
             />
             {/* Same light white wash as the Consultancy video, left side only */}
-            <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent to-50%" />
+            <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent to-50% dark:hidden" />
           </>
         ) : (
           <Image
@@ -69,11 +69,11 @@ export function PageHero({
             fill
             sizes="66vw"
             fetchPriority="high"
-            className="object-cover"
+            className="object-cover dark:opacity-60"
             style={{ objectPosition: imagePosition }}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#eef0f1] from-5% via-[#eef0f1]/40 via-35% to-transparent to-65%" />
+        <div className="absolute inset-0 bg-gradient-to-r from-surface from-5% via-surface/40 via-35% to-transparent to-65%" />
         {/* Orange corner accent */}
         <div className="absolute bottom-0 right-0 h-20 w-20 bg-secondary [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
       </div>

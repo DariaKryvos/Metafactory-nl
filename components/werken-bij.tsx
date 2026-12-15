@@ -41,7 +41,7 @@ function SproutIcon({ className }: { className?: string }) {
 export function WerkenBijHero({ vacancyCount }: { vacancyCount: number }) {
   return (
     // Same tall desktop height as the PageHero `tall` option (Cases, Blogs, Over ons)
-    <section className="relative isolate overflow-hidden bg-[#eef0f1] lg:flex lg:min-h-[min(720px,80vh)] lg:items-center">
+    <section className="relative isolate overflow-hidden bg-surface lg:flex lg:min-h-[min(720px,80vh)] lg:items-center">
       {/* Desktop: photo on the right, fading into the background on the left */}
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[72%] lg:block">
         <Image
@@ -50,9 +50,9 @@ export function WerkenBijHero({ vacancyCount }: { vacancyCount: number }) {
           fill
           sizes="72vw"
           fetchPriority="high"
-          className="object-cover object-right"
+          className="object-cover object-right dark:opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#eef0f1] from-10% via-[#eef0f1]/50 via-40% to-transparent to-70%" />
+        <div className="absolute inset-0 bg-gradient-to-r from-surface from-10% via-surface/50 via-40% to-transparent to-70%" />
       </div>
 
       <div className="mx-auto w-full max-w-[1360px] px-4 pb-14 pt-14 sm:px-6 lg:px-8 lg:py-24 2xl:max-w-[min(94vw,2200px)]">
@@ -170,7 +170,7 @@ const reasons = [
 export function OpenApplication() {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pb-20 pt-10 sm:px-6 lg:px-8 lg:pb-28">
-      <div className="grid gap-10 rounded-xl bg-[#eef0f1] p-8 sm:p-12 lg:grid-cols-2 lg:gap-0">
+      <div className="grid gap-10 rounded-xl bg-surface p-8 sm:p-12 lg:grid-cols-2 lg:gap-0">
         <div className="lg:border-r lg:border-foreground/15 lg:pr-12">
           <h2 className="text-3xl font-medium leading-tight tracking-tight text-foreground">
             Geen passende vacature,
@@ -184,7 +184,7 @@ export function OpenApplication() {
           </p>
           <a
             href={CONTACT_MAIL}
-            className="mt-8 inline-flex items-center gap-3 rounded bg-foreground px-6 py-3.5 font-semibold text-white transition hover:bg-foreground/85"
+            className="mt-8 inline-flex items-center gap-3 rounded bg-foreground px-6 py-3.5 font-semibold text-background transition hover:bg-foreground/85"
           >
             Stuur een open sollicitatie
             <ArrowUpRight className="h-4 w-4" />

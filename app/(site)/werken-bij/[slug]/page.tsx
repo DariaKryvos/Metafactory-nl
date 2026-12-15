@@ -48,7 +48,7 @@ export default async function VacancyPage({ params }: PageProps<'/werken-bij/[sl
 
   return (
     <>
-      <header className="bg-[#eef0f1]">
+      <header className="bg-surface">
         <div className="mx-auto w-full max-w-6xl px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
           <Link href="/werken-bij#vacatures" className="text-sm font-medium text-foreground/70 hover:text-accent">
             ← Alle vacatures
@@ -62,7 +62,7 @@ export default async function VacancyPage({ params }: PageProps<'/werken-bij/[sl
           ) : null}
           <div className="mt-7 flex flex-wrap gap-3">
             {tags.map((tag) => (
-              <span key={tag} className="rounded bg-white/70 px-2.5 py-1 text-sm text-foreground/80">{tag}</span>
+              <span key={tag} className="rounded bg-white/70 dark:bg-white/10 px-2.5 py-1 text-sm text-foreground/80">{tag}</span>
             ))}
           </div>
         </div>
@@ -75,7 +75,7 @@ export default async function VacancyPage({ params }: PageProps<'/werken-bij/[sl
 
         {/* Sticky apply box */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-xl border border-foreground/10 bg-white p-7">
+          <div className="rounded-xl border border-foreground/10 bg-card p-7">
             <p className="text-lg font-semibold text-foreground">Interesse?</p>
             <p className="mt-2 text-sm leading-relaxed text-foreground/70">
               Mail een korte motivatie met je cv. Vragen? Bel Tony Koeleman op{' '}
@@ -84,7 +84,7 @@ export default async function VacancyPage({ params }: PageProps<'/werken-bij/[sl
             {closing ? <p className="mt-3 text-sm text-foreground/70">Reageer vóór {closing}.</p> : null}
             <a
               href={applyUrl}
-              className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded bg-foreground px-6 py-3.5 font-semibold text-white transition hover:bg-foreground/85"
+              className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded bg-foreground px-6 py-3.5 font-semibold text-background transition hover:bg-foreground/85"
             >
               Solliciteer direct <span aria-hidden="true">↗</span>
             </a>

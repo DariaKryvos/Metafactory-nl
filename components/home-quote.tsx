@@ -7,7 +7,7 @@ const serif = Newsreader({ subsets: ['latin'], weight: ['300', '400'] })
 // The text is set here for now; it can move to Sanity later.
 export function HomeQuote() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#eef3f6] text-[#0b1736]">
+    <section className="relative isolate overflow-hidden bg-surface text-foreground">
       {/* Soft blue glow in the top-left corner */}
       <div
         aria-hidden="true"

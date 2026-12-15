@@ -74,7 +74,7 @@ const steps = [
 ]
 
 const fieldClass =
-  'mt-1.5 w-full rounded-md border border-foreground/15 bg-white px-3.5 py-2.5 font-normal text-foreground outline-none transition placeholder:text-foreground/40 focus:border-accent focus:ring-2 focus:ring-accent/25'
+  'mt-1.5 w-full rounded-md border border-foreground/15 bg-card px-3.5 py-2.5 font-normal text-foreground outline-none transition placeholder:text-foreground/40 focus:border-accent focus:ring-2 focus:ring-accent/25'
 
 function formatDate(value: string) {
   if (!value) return ''
@@ -328,7 +328,7 @@ export function ContactDialog() {
         // Click on the dimmed backdrop (outside the panel) closes the popup
         if (event.target === event.currentTarget) close()
       }}
-      className="m-auto w-[min(94vw,980px)] max-h-[92vh] overflow-y-auto rounded-2xl bg-white p-0 text-foreground shadow-2xl backdrop:bg-[#0e1726]/55 backdrop:backdrop-blur-sm"
+      className="m-auto w-[min(94vw,980px)] max-h-[92vh] overflow-y-auto rounded-2xl bg-card p-0 text-foreground shadow-2xl backdrop:bg-[#0e1726]/55 backdrop:backdrop-blur-sm"
     >
       <ContactPanel key={opening.key} initialTopic={opening.topic} onClose={close} titleId={titleId} />
     </dialog>

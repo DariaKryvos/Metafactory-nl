@@ -37,7 +37,7 @@ export function SplitCta({ eyebrow, heading, text, button, image, photoStyle = '
   const natural = photoStyle === 'natural'
 
   return (
-    <section className={`relative isolate mt-8 overflow-hidden ${natural ? 'bg-[#eef5f7]' : 'bg-[#e9f5f5]'}`}>
+    <section className={`relative isolate mt-8 overflow-hidden ${natural ? 'bg-surface-teal' : 'bg-surface-teal'}`}>
       {/* Desktop: photo on the right, slanted left edge */}
       <div
         aria-hidden="true"

@@ -36,7 +36,7 @@ export function Tags({ tags, light }: { tags: string[] | null; light?: boolean }
       {tags.map((tag) => (
         <li
           key={tag}
-          className={`rounded px-2.5 py-1 text-xs font-medium ${light ? 'bg-white/80 text-foreground/80' : 'bg-foreground/[0.06] text-foreground/75'}`}
+          className={`rounded px-2.5 py-1 text-xs font-medium ${light ? 'bg-white/80 text-foreground/80 dark:bg-white/10' : 'bg-foreground/[0.06] text-foreground/75'}`}
         >
           {tag}
         </li>
@@ -49,7 +49,7 @@ export function Tags({ tags, light }: { tags: string[] | null; light?: boolean }
 
 export function CaseCard({ item, priority }: { item: CaseCardData; priority?: boolean }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-foreground/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-foreground/10 bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative aspect-[16/10] overflow-hidden bg-foreground/5">
         {item.coverImage?.url ? (
           <Image
@@ -149,7 +149,7 @@ export function CaseResult({ item }: { item: CaseDetail }) {
   if (!item.resultTitle && !item.resultText && !item.highlights?.length) return null
 
   return (
-    <section className="bg-[#e9f5f5]">
+    <section className="bg-surface-teal">
       <Container className="py-14 lg:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {image?.url ? (
@@ -171,7 +171,7 @@ export function CaseResult({ item }: { item: CaseDetail }) {
         {item.highlights?.length ? (
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {item.highlights.map((highlight) => (
-              <li key={highlight._key} className="rounded-xl bg-white p-7 shadow-sm">
+              <li key={highlight._key} className="rounded-xl bg-card p-7 shadow-sm">
                 <span aria-hidden="true" className="block h-0.5 w-8 rounded-full bg-accent" />
                 <h3 className="mt-4 text-xl font-bold text-foreground">{highlight.title}</h3>
                 {highlight.text ? <p className="mt-2 leading-relaxed text-foreground/70">{highlight.text}</p> : null}

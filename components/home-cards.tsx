@@ -11,7 +11,7 @@ function Card({ card }: { card: HomeCard }) {
   return (
     <Link
       href={card.url}
-      className="group flex flex-col overflow-hidden rounded-md bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg"
+      className="group flex flex-col overflow-hidden rounded-md bg-card shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg"
     >
       <div className="relative aspect-[2/1] bg-slate-200">
         {card.image?.url ? (

@@ -7,7 +7,7 @@ import { LayersIcon } from './icons'
 // dark OpenJCockpit panel on the right, split by a slanted edge.
 export function BlogCta() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#e9f5f5] lg:mt-8">
+    <section className="relative isolate overflow-hidden bg-surface-teal lg:mt-8">
       {/* Dark right half (desktop) with a team photo from metafactory.nl */}
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[58%] lg:block [clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]">
         <Image src="/images/blog-cta-team.jpg" alt="" fill sizes="58vw" className="object-cover" />

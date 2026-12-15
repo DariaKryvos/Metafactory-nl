@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 // link is opened directly (new tab, shared link, or before JavaScript loads).
 export default function ContactPage() {
   return (
-    <section className="bg-[#eef0f1] px-4 py-12 sm:px-6 lg:py-20">
-      <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-foreground/10">
+    <section className="bg-surface px-4 py-12 sm:px-6 lg:py-20">
+      <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-2xl bg-card shadow-sm ring-1 ring-foreground/10">
         <ContactPanel headingAs="h1" initialTopic="Iets anders" />
       </div>
     </section>

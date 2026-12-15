@@ -30,7 +30,7 @@ const buttonStyles: Record<ButtonStyle, string> = {
   Secondary: 'py-3.5 text-foreground hover:text-accent',
   Ghost: 'text-foreground underline decoration-accent decoration-2 underline-offset-4',
   // Solid navy
-  Dark: 'rounded-md bg-foreground px-7 py-4 text-white hover:bg-foreground/85',
+  Dark: 'rounded-md bg-foreground px-7 py-4 text-background hover:bg-foreground/85',
   // Round play icon + label
   Play: 'text-foreground hover:text-accent',
 }
@@ -92,7 +92,7 @@ export function HomeHero({ heroLayout, heroEyebrow, heroHeading, heroSubheading,
   // ── Layout "background": illustration behind the whole banner ──────────
   if (heroLayout === 'background') {
     return (
-      <section className="relative isolate overflow-hidden bg-[#f7f9fb]">
+      <section className="relative isolate overflow-hidden bg-[#f7f9fb] dark:bg-background">
         {/* Desktop: the illustration fills the banner; its left side is
             plain background colour, so the text sits on top of it. */}
         {heroImage?.url ? (
@@ -103,8 +103,11 @@ export function HomeHero({ heroLayout, heroEyebrow, heroHeading, heroSubheading,
               fill
               sizes="100vw"
               fetchPriority="high"
-              className="object-cover object-right"
+              className="object-cover object-right dark:opacity-40"
             />
+            {/* Dark mode: the light illustration is faded and the left side
+                turns dark, so the text stays readable */}
+            <div className="absolute inset-0 hidden bg-gradient-to-r from-background from-30% via-background/60 via-55% to-transparent dark:block" />
           </div>
         ) : null}
 
@@ -131,7 +134,7 @@ export function HomeHero({ heroLayout, heroEyebrow, heroHeading, heroSubheading,
               alt={heroImage.alt ?? ''}
               fill
               sizes="100vw"
-              className="object-cover object-[78%_50%]"
+              className="object-cover object-[78%_50%] dark:opacity-60"
             />
           </div>
         ) : null}

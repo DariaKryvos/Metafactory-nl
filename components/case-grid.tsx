@@ -32,7 +32,9 @@ export function CaseGrid({ eyebrow, heading, allLink, cases }: CaseGridProps) {
           <Link
             key={item._key}
             href={item.url}
-            className="group relative isolate flex aspect-[10/4] min-h-56 flex-col justify-end overflow-hidden rounded-md bg-[#0e1726] p-7 text-white"
+            // Fixed min height on smaller screens; the wide 10/4 shape only from xl.
+            // (aspect-ratio + min-height together made the card wider than the screen.)
+            className="group relative isolate flex min-h-60 min-w-0 flex-col xl:aspect-[10/4] justify-end overflow-hidden rounded-md bg-[#0e1726] p-7 text-white"
           >
             {item.image?.url ? (
               <Image
@@ -49,7 +51,7 @@ export function CaseGrid({ eyebrow, heading, allLink, cases }: CaseGridProps) {
             {item.label ? (
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/90">{item.label}</p>
             ) : null}
-            <h3 className="mt-2 max-w-sm text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{item.title}</h3>
+            <h3 className="mt-2 max-w-sm pr-12 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{item.title}</h3>
 
             <span
               aria-hidden="true"

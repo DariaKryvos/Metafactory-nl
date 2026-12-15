@@ -28,7 +28,7 @@ function ArrowUpRight() {
 }
 
 const inputClass =
-  'mt-1.5 w-full rounded-md border border-foreground/15 bg-white px-3.5 py-2.5 text-foreground outline-none transition placeholder:text-foreground/40 focus:border-accent focus:ring-2 focus:ring-accent/25'
+  'mt-1.5 w-full rounded-md border border-foreground/15 bg-card px-3.5 py-2.5 text-foreground outline-none transition placeholder:text-foreground/40 focus:border-accent focus:ring-2 focus:ring-accent/25'
 
 export function DemoRequest({ label = 'Plan een demo', className }: { label?: string; className?: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -83,7 +83,7 @@ export function DemoRequest({ label = 'Plan een demo', className }: { label?: st
         onClick={(event) => {
           if (event.target === event.currentTarget) close()
         }}
-        className="m-auto w-[min(94vw,880px)] max-h-[92vh] overflow-y-auto rounded-2xl bg-white p-0 text-foreground shadow-2xl backdrop:bg-[#0e1726]/55 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(94vw,880px)] max-h-[92vh] overflow-y-auto rounded-2xl bg-card p-0 text-foreground shadow-2xl backdrop:bg-[#0e1726]/55 backdrop:backdrop-blur-sm"
       >
         <div className="relative grid md:grid-cols-[0.9fr_1.1fr]">
           <button
@@ -96,7 +96,7 @@ export function DemoRequest({ label = 'Plan een demo', className }: { label?: st
           </button>
 
           {/* Left: short pitch with the official OpenJCockpit logo */}
-          <div className="flex flex-col bg-[#e9f5f5] p-8 sm:p-10">
+          <div className="flex flex-col bg-surface-teal p-8 sm:p-10">
             <Eyebrow>OpenJCockpit</Eyebrow>
             <h2 id={titleId} className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight">
               Ervaar <span className="text-accent">OpenJCockpit.</span>
@@ -105,7 +105,7 @@ export function DemoRequest({ label = 'Plan een demo', className }: { label?: st
               Ontdek in een persoonlijke demo hoe OpenJCockpit aansluit op jouw ontwikkelproces, infrastructuur en
               gewenste mate van autonomie.
             </p>
-            <div className="mt-8 overflow-hidden rounded-xl bg-white p-4 shadow-sm ring-1 ring-foreground/5 md:mt-auto">
+            <div className="mt-8 overflow-hidden rounded-xl bg-card p-4 shadow-sm ring-1 ring-foreground/5 md:mt-auto">
               <Image
                 src="/images/openjcockpit-logo.png"
                 alt="OpenJCockpit-logo: een piloot in de cockpit"

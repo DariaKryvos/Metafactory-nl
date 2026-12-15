@@ -18,7 +18,7 @@ export function ApproachSteps({ eyebrow, heading, text, steps }: ApproachStepsPr
 
   return (
     // id lets buttons link straight here, e.g. "/consultancy#aanpak"
-    <section id="aanpak" className="w-full scroll-mt-8 bg-[#e7f1f2]">
+    <section id="aanpak" className="w-full scroll-mt-8 bg-surface-teal">
       <div className="mx-auto grid w-full max-w-[1360px] items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.35fr] lg:px-8 2xl:max-w-[min(94vw,2200px)]">
         <div>
           <SectionHeading eyebrow={eyebrow} heading={heading} />
@@ -34,7 +34,7 @@ export function ApproachSteps({ eyebrow, heading, text, steps }: ApproachStepsPr
                     →
                   </li>
                 ) : null}
-                <li className="flex flex-1 flex-col items-center rounded-md bg-white px-3 py-5 text-center shadow-sm ring-1 ring-black/5">
+                <li className="flex flex-1 flex-col items-center rounded-md bg-card px-3 py-5 text-center shadow-sm ring-1 ring-black/5">
                   <span className="text-accent">{iconByName(step.icon, 'h-8 w-8')}</span>
                   <span className="mt-3 font-bold text-foreground">{step.title}</span>
                   {step.text ? <span className="mt-1 text-xs leading-snug text-foreground/65">{step.text}</span> : null}

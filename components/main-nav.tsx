@@ -73,7 +73,7 @@ export function MainNav({ items }: { items: NavItem[] }) {
       {/* Mobile: hamburger button + full-screen menu */}
       <button
         type="button"
-        className="group inline-flex h-11 w-11 items-center justify-center rounded-full border border-foreground/15 bg-white text-foreground shadow-sm transition hover:border-accent xl:hidden"
+        className="group inline-flex h-11 w-11 items-center justify-center rounded-full border border-foreground/15 bg-card text-foreground shadow-sm transition hover:border-accent xl:hidden"
         aria-expanded={mobileOpen}
         aria-controls="mobile-menu"
         aria-label="Menu openen"
@@ -174,7 +174,7 @@ function MobileMenu({
           data-close
           aria-label="Menu sluiten"
           onClick={onClose}
-          className="group inline-flex h-11 w-11 items-center justify-center rounded-full border border-foreground/15 bg-white shadow-sm transition hover:border-accent"
+          className="group inline-flex h-11 w-11 items-center justify-center rounded-full border border-foreground/15 bg-card shadow-sm transition hover:border-accent"
         >
           <span aria-hidden="true" className="relative block h-5 w-5">
             <span className="absolute left-0 top-1/2 h-0.5 w-5 -translate-y-1/2 rotate-45 rounded-full bg-current" />
