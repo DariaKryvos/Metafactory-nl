@@ -2,7 +2,24 @@
 
 import { useSyncExternalStore } from 'react'
 
-import { THEME_STORAGE_KEY as STORAGE_KEY } from './theme-script'
+import { THEME_SCRIPT, THEME_STORAGE_KEY as STORAGE_KEY } from './theme-script'
+
+// The inline theme script for <head> (used in app/layout.tsx). The browser runs
+// it once while loading the page, before the first paint, so there's no flash
+// of the wrong theme. When React renders it again in the browser (e.g. after
+// an error), it gets type="text/plain": React then doesn't warn about a
+// <script> it can't run, and it isn't needed anymore (the class on <html>
+// stays). suppressHydrationWarning covers the different type attribute.
+// Pattern from the Next.js guide "Preventing flash before hydration".
+export function ThemeScript() {
+  return (
+    <script
+      type={typeof window === 'undefined' ? 'text/javascript' : 'text/plain'}
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}
+    />
+  )
+}
 
 // Light/dark switch in the header. The choice is saved in localStorage;
 // without a saved choice the site follows the OS setting. The class is set

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
-import { THEME_SCRIPT } from "@/components/theme-script";
+import { ThemeScript } from "@/components/theme-toggle";
 
 // Site font: clean modern sans with light weights for the big thin headings.
 const siteFont = Inter({
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <ThemeScript />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

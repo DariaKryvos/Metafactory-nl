@@ -3,13 +3,16 @@
 import Image from 'next/image'
 import { useId, useRef, useState } from 'react'
 
+import { sendRequest } from '@/app/actions/send-request'
 import { Eyebrow } from './eyebrow'
 
 // "Plan een demo" button that opens a popup with a short demo request form.
-// There is no form backend yet: on submit the visitor's e-mail program opens
-// with a pre-filled message to DEMO_EMAIL, and the popup shows a thank-you.
+// On submit the form is sent in the background by the server
+// (app/actions/send-request.ts) through MetaFactory's Microsoft 365 to
+// openjcockpit@metafactory.nl, and the popup shows a thank-you. The visitor's own
+// e-mail program is never opened.
 
-const DEMO_EMAIL = 'info@metafactory.nl'
+const PHONE_LABEL = '020 78 70 393'
 
 const topics = [
   'Kennismaking met OpenJCockpit',
@@ -33,10 +36,13 @@ const inputClass =
 export function DemoRequest({ label = 'Plan een demo', className }: { label?: string; className?: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [failed, setFailed] = useState(false)
   const titleId = useId()
 
   function open() {
     setSent(false)
+    setFailed(false)
     dialogRef.current?.showModal()
   }
 
@@ -44,30 +50,22 @@ export function DemoRequest({ label = 'Plan een demo', className }: { label?: st
     dialogRef.current?.close()
   }
 
-  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+  // preventDefault: the browser itself never submits or navigates anywhere;
+  // the server sends the e-mail and we only show the result.
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const name = String(data.get('name') ?? '')
-    const email = String(data.get('email') ?? '')
-    const organisation = String(data.get('organisation') ?? '')
-    const topic = String(data.get('topic') ?? '')
-
-    const subject = `Demo-aanvraag OpenJCockpit – ${organisation}`
-    const body = [
-      'Hallo MetaFactory,',
-      '',
-      'Ik wil graag een demo van OpenJCockpit.',
-      '',
-      `Naam: ${name}`,
-      `E-mail: ${email}`,
-      `Organisatie: ${organisation}`,
-      topic ? `Interesse: ${topic}` : null,
-    ]
-      .filter((line) => line !== null)
-      .join('\n')
-
-    window.location.href = `mailto:${DEMO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    if (sending) return
+    setSending(true)
+    setFailed(false)
+    try {
+      const result = await sendRequest('demo', Object.fromEntries(new FormData(event.currentTarget)))
+      if (result.ok) setSent(true)
+      else setFailed(true)
+    } catch {
+      setFailed(true)
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -123,12 +121,8 @@ export function DemoRequest({ label = 'Plan een demo', className }: { label?: st
               <div className="flex h-full flex-col justify-center py-10">
                 <p className="text-3xl font-bold tracking-tight">Bedankt!</p>
                 <p className="mt-3 leading-relaxed text-foreground/75">
-                  Je e-mailprogramma is geopend met je aanvraag. Verstuur het bericht en we nemen snel contact met je
-                  op. Lukt dat niet? Mail ons direct op{' '}
-                  <a href={`mailto:${DEMO_EMAIL}`} className="font-medium text-accent underline underline-offset-4">
-                    {DEMO_EMAIL}
-                  </a>
-                  .
+                  We hebben je demo-aanvraag ontvangen en nemen zo snel mogelijk contact met je op om een moment in te
+                  plannen.
                 </p>
                 <button
                   type="button"
@@ -172,11 +166,21 @@ export function DemoRequest({ label = 'Plan een demo', className }: { label?: st
                   </label>
                 </div>
 
+                {/* Hidden from people; spam bots fill it in (checked on the server) */}
+                <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+                {failed ? (
+                  <p role="alert" className="mt-5 rounded-md bg-secondary/10 px-4 py-3 text-sm text-foreground">
+                    Versturen is niet gelukt. Probeer het opnieuw of bel ons op {PHONE_LABEL}.
+                  </p>
+                ) : null}
+
                 <button
                   type="submit"
-                  className="mt-7 inline-flex w-full items-center justify-center gap-3 rounded-md bg-secondary px-6 py-3.5 font-semibold text-white transition hover:brightness-110"
+                  disabled={sending}
+                  className="mt-7 inline-flex w-full items-center justify-center gap-3 rounded-md bg-secondary px-6 py-3.5 font-semibold text-white transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
                 >
-                  Vraag een demo aan <span aria-hidden="true">→</span>
+                  {sending ? 'Versturen…' : 'Vraag een demo aan'} <span aria-hidden="true">→</span>
                 </button>
                 <p className="mt-4 text-center text-xs leading-relaxed text-foreground/55">
                   We gebruiken je gegevens alleen om contact met je op te nemen over je demo-aanvraag.

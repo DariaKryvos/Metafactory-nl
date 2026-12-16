@@ -12,9 +12,9 @@ import { sendRequest } from '@/app/actions/send-request'
 // - <ContactDialog> is rendered once in the site layout and opens the panel
 //   as a popup for every click on a link to /contact. If JavaScript isn't
 //   ready yet, the link simply goes to the /contact page.
-// On submit the form is sent by the server (app/actions/send-request.ts) as
-// an e-mail to info@metafactory.nl; the visitor's own e-mail program is not
-// used.
+// On submit the form is sent in the background by the server
+// (app/actions/send-request.ts) through MetaFactory's Microsoft 365 to
+// info@metafactory.nl. The visitor's own e-mail program is never opened.
 
 const CONTACT_EMAIL = 'info@metafactory.nl'
 const TRIGGER_SELECTOR = 'a[href="/contact"]'
@@ -105,15 +105,22 @@ export function ContactPanel({
     if (dateRef.current) dateRef.current.min = new Date().toISOString().slice(0, 10)
   }, [])
 
+  // preventDefault: the browser itself never submits or navigates anywhere;
+  // the server sends the e-mail and we only show the result.
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (sending) return
     setSending(true)
     setFailed(false)
-    const result = await sendRequest('gesprek', Object.fromEntries(new FormData(event.currentTarget)))
-    setSending(false)
-    if (result.ok) setSent(true)
-    else setFailed(true)
+    try {
+      const result = await sendRequest('gesprek', Object.fromEntries(new FormData(event.currentTarget)))
+      if (result.ok) setSent(true)
+      else setFailed(true)
+    } catch {
+      setFailed(true)
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -256,11 +263,7 @@ export function ContactPanel({
 
             {failed ? (
               <p role="alert" className="rounded-md bg-secondary/10 px-4 py-3 text-sm text-foreground">
-                Versturen is niet gelukt. Probeer het opnieuw, mail ons op{' '}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-accent underline underline-offset-4">
-                  {CONTACT_EMAIL}
-                </a>{' '}
-                of bel {PHONE.label}.
+                Versturen is niet gelukt. Probeer het opnieuw of bel ons op {PHONE.label}.
               </p>
             ) : null}
 
