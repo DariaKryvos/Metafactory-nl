@@ -1,14 +1,15 @@
 import Image from 'next/image'
 
-import { urlFor } from '@/sanity/lib/image'
-import type { TeamMember } from '@/sanity/lib/types'
+import { focusPosition, urlFor } from '@/sanity/lib/image'
+import type { AboutPage, TeamMember } from '@/sanity/lib/types'
 import { Eyebrow } from './eyebrow'
-import { CodeIcon, LayersIcon, PeopleIcon } from './icons'
+import { iconByName } from './icons'
 import { PageHero } from './page-hero'
 import { SplitCta } from './split-cta'
 
-// Building blocks of /over-ons: hero, three pillars, team grid and the
-// "nieuwe collega" banner.
+// Building blocks of /over-ons: hero, pillars, team grid and the "nieuwe
+// collega" banner. All texts and photos come from Sanity ("Over ons page"
+// document, team members from "Team"); a block without content is left out.
 
 // Wrapper with the site's standard content width
 function Container({ className = '', children }: { className?: string; children: React.ReactNode }) {
@@ -21,14 +22,16 @@ function Container({ className = '', children }: { className?: string; children:
 
 // ── Hero ────────────────────────────────────────────────────────────────
 
-export function OverOnsHero() {
+export function OverOnsHero({ page }: { page: AboutPage }) {
+  if (!page.heroHeading) return null
+
   return (
     <PageHero
-      eyebrow="Over ons"
-      heading="Het MetaFactory"
-      highlight="team."
-      text="Een bijzondere mix van professionals, thuis in softwareontwikkeling, operational excellence, gebruikersgerichte aanpak en co-creatie."
-      image={{ src: '/images/over-ons-hero.png', alt: 'Het MetaFactory team in overleg op kantoor' }}
+      eyebrow={page.heroEyebrow ?? ''}
+      heading={page.heroHeading}
+      highlight={page.heroHighlight ?? undefined}
+      text={page.heroText ?? ''}
+      image={page.heroImage?.url ? { src: page.heroImage.url, alt: page.heroImage.alt ?? '' } : undefined}
       tall
     />
   )
@@ -36,34 +39,18 @@ export function OverOnsHero() {
 
 // ── Pillars ─────────────────────────────────────────────────────────────
 
-const pillars = [
-  {
-    Icon: CodeIcon,
-    title: 'Java & software engineering',
-    text: 'Een Java boutique met focus op kwaliteit en vakmanschap.',
-  },
-  {
-    Icon: LayersIcon,
-    title: 'AI in de praktijk',
-    text: 'Onze AI delivery pipeline OpenJCockpit, ingezet in klantprojecten.',
-  },
-  {
-    Icon: PeopleIcon,
-    title: 'Ervaren specialisten',
-    text: 'Slimme collega’s die elkaar beter maken, met autonomie en vertrouwen.',
-  },
-]
+export function Pillars({ page }: { page: AboutPage }) {
+  if (!page.pillars?.length) return null
 
-export function Pillars() {
   return (
     <Container className="py-10">
       <ul className="grid gap-8 md:grid-cols-3 md:gap-0">
-        {pillars.map(({ Icon, title, text }) => (
-          <li key={title} className="flex gap-5 md:border-l md:border-foreground/10 md:px-8 md:first:border-l-0 md:first:pl-0">
-            <Icon className="h-11 w-11 shrink-0 text-accent" />
+        {page.pillars.map(({ _key, icon, title, text }) => (
+          <li key={_key} className="flex gap-5 md:border-l md:border-foreground/10 md:px-8 md:first:border-l-0 md:first:pl-0">
+            {iconByName(icon, 'h-11 w-11 shrink-0 text-accent')}
             <div>
               <p className="text-lg font-semibold text-foreground">{title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-foreground/70">{text}</p>
+              {text ? <p className="mt-1 text-sm leading-relaxed text-foreground/70">{text}</p> : null}
             </div>
           </li>
         ))}
@@ -120,15 +107,19 @@ function TeamCard({ member }: { member: TeamMember }) {
   )
 }
 
-export function TeamGrid({ team }: { team: TeamMember[] }) {
+export function TeamGrid({ page, team }: { page: AboutPage; team: TeamMember[] }) {
   if (team.length === 0) return null
 
   return (
     <Container className="py-12 lg:py-16">
-      <div className="mb-10">
-        <Eyebrow>Ons team</Eyebrow>
-        <h2 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">De mensen achter MetaFactory.</h2>
-      </div>
+      {page.teamEyebrow || page.teamHeading ? (
+        <div className="mb-10">
+          {page.teamEyebrow ? <Eyebrow>{page.teamEyebrow}</Eyebrow> : null}
+          {page.teamHeading ? (
+            <h2 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{page.teamHeading}</h2>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* Flex instead of grid so an incomplete last row is centred */}
       <ul className="flex flex-wrap justify-center gap-4 lg:gap-5 [&>li]:w-[calc((100%-1rem)/2)] sm:[&>li]:w-[calc((100%-2rem)/3)] lg:[&>li]:w-[calc((100%-5rem)/5)]">
@@ -142,20 +133,21 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
 
 // ── Join footer ─────────────────────────────────────────────────────────
 
-// Closing section (shared look with /blogs and /openjcockpit)
-export function JoinBanner() {
+// Closing section, also used at the bottom of /cases. The photo's focus
+// point is the hotspot set in the Studio.
+export function JoinBanner({ page }: { page: AboutPage }) {
+  const image = page.ctaImage
+  if (!page.ctaHeading || !image?.url) return null
+
+  const position = focusPosition(image)
+
   return (
     <SplitCta
-      eyebrow="Werken bij"
-      heading="Word jij onze nieuwe collega?"
-      text="Samen bouwen we aan slimme software met impact."
-      button={{ label: 'Kom ook bij het team', href: '/werken-bij' }}
-      image={{
-        src: '/images/over-ons-team.jpg',
-        alt: "Collega's van MetaFactory aan het werk op kantoor",
-        position: '60% 65%',
-        mobilePosition: '65% 45%',
-      }}
+      eyebrow={page.ctaEyebrow ?? ''}
+      heading={page.ctaHeading}
+      text={page.ctaText ?? ''}
+      button={page.ctaButton?.label && page.ctaButton.url ? { label: page.ctaButton.label, href: page.ctaButton.url } : undefined}
+      image={{ src: image.url, alt: image.alt ?? '', position, mobilePosition: position }}
       photoStyle="natural"
     />
   )

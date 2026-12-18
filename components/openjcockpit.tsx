@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { getForms } from '@/sanity/lib/data'
 import { DemoRequest } from './demo-request'
 import { Eyebrow } from './eyebrow'
 import { ChipIcon } from './icons'
@@ -36,14 +37,20 @@ function GitHubIcon() {
 
 // ── Hero buttons ────────────────────────────────────────────────────────
 
-export function HeroButtons() {
+export async function HeroButtons() {
+  // Texts of the demo popup: Sanity → Forms → Plan een demo
+  const forms = await getForms()
+
   return (
     <>
       {/* Opens the demo request popup */}
-      <DemoRequest
-        label="Plan een demo"
-        className="inline-flex cursor-pointer items-center gap-3 rounded bg-foreground px-6 py-3.5 font-semibold text-background transition hover:bg-foreground/85"
-      />
+      {forms ? (
+        <DemoRequest
+          forms={forms}
+          label="Plan een demo"
+          className="inline-flex cursor-pointer items-center gap-3 rounded bg-foreground px-6 py-3.5 font-semibold text-background transition hover:bg-foreground/85"
+        />
+      ) : null}
       <a
         href={GITHUB_URL}
         target="_blank"

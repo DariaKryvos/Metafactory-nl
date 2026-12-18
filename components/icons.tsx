@@ -105,8 +105,21 @@ export function RocketIcon(props: IconProps) {
 }
 
 // Icon by the name chosen in Sanity (see ICONS in consultancyPage.ts).
+// Plant with two leaves: growth (Werken bij reasons)
+export function SproutIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M12 20v-9" />
+      <path d="M12 11C12 7 9 5 5 5c0 4 3 6 7 6Z" />
+      <path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z" />
+      <path d="M6 20h12" />
+    </Svg>
+  )
+}
+
 export function iconByName(name: string | null | undefined, className?: string) {
   switch (name) {
+    case 'sprout': return <SproutIcon className={className} />
     case 'code': return <CodeIcon className={className} />
     case 'java': return <JavaIcon className={className} />
     case 'chip': return <ChipIcon className={className} />

@@ -1,24 +1,26 @@
 import type { Metadata } from 'next'
 
 import { OpenApplication, VacancyList, WerkenBijHero } from '@/components/werken-bij'
-import { getVacancies } from '@/sanity/lib/data'
+import { getCareersPage, getVacancies } from '@/sanity/lib/data'
+import { seoMetadata } from '@/sanity/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Werken bij | MetaFactory',
-  description:
-    'Werk met ervaren engineers aan complexe softwareoplossingen en ontdek hoe AI het softwareontwikkelproces verandert.',
+// Title and description for search engines: the SEO tab of the
+// "Werken bij page" document in the Studio.
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata((await getCareersPage())?.seo)
 }
 
-// /werken-bij — vacancies come from Sanity (Vacancies; only "Active" ones).
-// Hero and closing panel text is fixed for now.
+// /werken-bij — everything comes from Sanity: texts and photo from the
+// "Werken bij page" document, the vacancies from "Vacancies" (only "Active").
 export default async function WerkenBijPage() {
-  const vacancies = await getVacancies()
+  const [page, vacancies] = await Promise.all([getCareersPage(), getVacancies()])
+  if (!page) return null
 
   return (
     <>
-      <WerkenBijHero vacancyCount={vacancies.length} />
-      <VacancyList vacancies={vacancies} />
-      <OpenApplication />
+      <WerkenBijHero page={page} vacancyCount={vacancies.length} />
+      <VacancyList page={page} vacancies={vacancies} />
+      <OpenApplication page={page} />
     </>
   )
 }

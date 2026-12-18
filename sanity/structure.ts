@@ -1,9 +1,9 @@
 import type { StructureResolver } from 'sanity/structure'
-import { HomeIcon, CogIcon, EditIcon, UsersIcon, OlistIcon, StarIcon, DocumentIcon, TagIcon, UserIcon } from '@sanity/icons'
+import { HomeIcon, CogIcon, EditIcon, EnvelopeIcon, UsersIcon, OlistIcon, StarIcon, DocumentIcon, TagIcon, UserIcon } from '@sanity/icons'
 
 // Document types that should NOT appear in the auto-generated list
 // (singletons are listed manually below)
-const SINGLETON_TYPES = new Set(['homepage', 'globalSettings', 'consultancyPage', 'blogPage'])
+const SINGLETON_TYPES = new Set(['homepage', 'globalSettings', 'consultancyPage', 'blogPage', 'aboutPage', 'careersPage', 'casesPage', 'formsPage'])
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -31,6 +31,11 @@ export const structure: StructureResolver = (S) =>
         ),
 
       S.listItem()
+        .title('Forms')
+        .icon(EnvelopeIcon)
+        .child(S.document().schemaType('formsPage').documentId('formsPage').title('Forms')),
+
+      S.listItem()
         .title('Global Settings')
         .icon(CogIcon)
         .child(
@@ -42,11 +47,11 @@ export const structure: StructureResolver = (S) =>
 
       S.divider(),
 
-      // ── Services & Work ──────────────────────────────────────────────
+      // ── Work ─────────────────────────────────────────────────────────
       S.listItem()
-        .title('Services')
-        .icon(StarIcon)
-        .child(S.documentTypeList('service').title('Services')),
+        .title('Cases page')
+        .icon(DocumentIcon)
+        .child(S.document().schemaType('casesPage').documentId('casesPage').title('Cases page')),
 
       S.listItem()
         .title('Case Studies')
@@ -86,9 +91,19 @@ export const structure: StructureResolver = (S) =>
 
       // ── People & Careers ──────────────────────────────────────────────
       S.listItem()
+        .title('Over ons page')
+        .icon(UsersIcon)
+        .child(S.document().schemaType('aboutPage').documentId('aboutPage').title('Over ons page')),
+
+      S.listItem()
         .title('Team')
         .icon(UsersIcon)
         .child(S.documentTypeList('teamMember').title('Team Members')),
+
+      S.listItem()
+        .title('Werken bij page')
+        .icon(OlistIcon)
+        .child(S.document().schemaType('careersPage').documentId('careersPage').title('Werken bij page')),
 
       S.listItem()
         .title('Vacancies')
@@ -100,6 +115,6 @@ export const structure: StructureResolver = (S) =>
       // ── Remaining types not explicitly listed ─────────────────────────
       ...S.documentTypeListItems().filter(
         (item) => item.getId() !== undefined && !SINGLETON_TYPES.has(item.getId()!)
-          && !['service', 'caseStudy', 'post', 'author', 'category', 'teamMember', 'vacancy'].includes(item.getId()!)
+          && !['caseStudy', 'post', 'author', 'category', 'teamMember', 'vacancy'].includes(item.getId()!)
       ),
     ])

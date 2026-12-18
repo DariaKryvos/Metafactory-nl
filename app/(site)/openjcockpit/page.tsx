@@ -5,7 +5,7 @@ import { PageHero } from '@/components/page-hero'
 import { SplitCta } from '@/components/split-cta'
 
 export const metadata: Metadata = {
-  title: 'OpenJCockpit | MetaFactory',
+  title: 'OpenJCockpit',
   description:
     'OpenJCockpit is het open source platform waarmee MetaFactory AI inzet in de complete Java-softwareontwikkeling, met behoud van kwaliteit en eigendomsrechten.',
 }

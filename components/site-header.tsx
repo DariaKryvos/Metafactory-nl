@@ -8,8 +8,14 @@ import { ThemeToggle } from './theme-toggle'
 
 export async function SiteHeader() {
   const settings = await getSettings()
-  const siteName = settings?.siteName ?? 'MetaFactory'
+  const siteName = settings?.siteName ?? ''
   const logo = settings?.logo
+  // Button at the top right and at the bottom of the phone menu
+  // (Global Settings → Navigation → Header — Button)
+  const button =
+    settings?.headerButton?.label && settings.headerButton.url
+      ? { label: settings.headerButton.label, url: settings.headerButton.url }
+      : null
 
   return (
     <header className="relative bg-background">
@@ -44,17 +50,25 @@ export async function SiteHeader() {
 
         {/* Right side: menu, then the call-to-action button */}
         <div className="ml-auto flex items-center gap-3 xl:gap-12">
-          <MainNav items={(settings?.navigation ?? []).filter((item) => isVisibleLink(item.url))} />
+          <MainNav
+            items={(settings?.navigation ?? []).filter((item) => isVisibleLink(item.url))}
+            siteName={siteName}
+            button={button}
+            email={settings?.contactEmail ?? null}
+            phone={settings?.contactPhone ?? null}
+          />
           <ThemeToggle className="order-first xl:order-none" />
 
           {/* Orange outline button; fills orange on hover */}
-          <Link
-            href="/contact"
-            className="hidden items-center gap-3 rounded-sm border border-secondary px-5 py-2.5 whitespace-nowrap text-sm font-semibold text-foreground transition hover:bg-secondary hover:text-white xl:inline-flex"
-          >
-            Plan een gesprek
-            <span aria-hidden="true">↗</span>
-          </Link>
+          {button ? (
+            <Link
+              href={button.url}
+              className="hidden items-center gap-3 rounded-sm border border-secondary px-5 py-2.5 whitespace-nowrap text-sm font-semibold text-foreground transition hover:bg-secondary hover:text-white xl:inline-flex"
+            >
+              {button.label}
+              <span aria-hidden="true">↗</span>
+            </Link>
+          ) : null}
         </div>
       </div>
     </header>

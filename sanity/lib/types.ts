@@ -14,7 +14,31 @@ export type NavItem = {
   children: NavChild[] | null
 }
 
+// The "SEO" fields of a document (title for the browser tab and Google,
+// description for Google)
+export type SeoValue = { title: string | null; description: string | null } | null
+
+// One footer photo and the pages (address prefixes) it is shown on
+export type FooterPhotoValue = {
+  _key: string
+  paths: string[] | null
+  image: { alt: string | null; hotspot: { x: number; y: number } | null; url: string | null } | null
+}
+
 export type SiteSettings = {
+  seo: SeoValue
+  headerButton: { label: string | null; url: string | null } | null
+  footerTagline: string | null
+  footerButton: { label: string | null; url: string | null } | null
+  footerColumns: { _key: string; heading: string; links: { _key: string; label: string; url: string }[] | null }[] | null
+  footerContactHeading: string | null
+  footerCopyright: string | null
+  footerLegalLinks: { _key: string; label: string; url: string }[] | null
+  footerPhotos: FooterPhotoValue[] | null
+  contactEmail: string | null
+  contactPhone: string | null
+  contactAddress: string | null
+  contactMapsUrl: string | null
   siteName: string | null
   logo: {
     alt: string | null
@@ -58,9 +82,7 @@ export type Homepage = {
   } | null
   ctaHeading: string | null
   ctaColumns: CtaColumn[] | null
-  expertiseHeading: string | null
-  expertiseText: string | null
-  expertiseImageUrl: string | null
+  seo: SeoValue
 }
 
 export type CtaColumn = {
@@ -117,11 +139,130 @@ export type BlogPost = {
 
 export type LinkValue = { label: string | null; url: string | null } | null
 
+// Result of FORMS_QUERY ("Plan een gesprek" and "Plan een demo"). Passed
+// to the client components of both forms, so only plain data.
+export type FormsContent = {
+  gesprekRecipient: string | null
+  gesprekHeading: string | null
+  gesprekIntro: string | null
+  gesprekSteps: { _key: string; icon: string | null; text: string }[] | null
+  directContactLabel: string | null
+  topicLabel: string | null
+  gesprekTopics: { _key: string; label: string; paths: string[] | null }[] | null
+  dateLabel: string | null
+  messageLabel: string | null
+  messagePlaceholder: string | null
+  gesprekButton: string | null
+  gesprekThanksHeading: string | null
+  gesprekThanksText: string | null
+  demoRecipient: string | null
+  demoEyebrow: string | null
+  demoHeading: string | null
+  demoHighlight: string | null
+  demoIntro: string | null
+  demoImage: { alt: string | null; url: string | null; width: number; height: number } | null
+  demoFormHeading: string | null
+  interestLabel: string | null
+  interestPlaceholder: string | null
+  demoTopics: string[] | null
+  demoButton: string | null
+  demoPrivacy: string | null
+  demoThanksHeading: string | null
+  demoThanksText: string | null
+  nameLabel: string | null
+  namePlaceholder: string | null
+  emailLabel: string | null
+  emailPlaceholder: string | null
+  organisationLabel: string | null
+  organisationPlaceholder: string | null
+  optionalLabel: string | null
+  sendingLabel: string | null
+  closeLabel: string | null
+  errorText: string | null
+  seo: SeoValue
+  contact: {
+    siteName: string | null
+    contactEmail: string | null
+    contactPhone: string | null
+    contactAddress: string | null
+    contactMapsUrl: string | null
+  } | null
+}
+
+// Image with alt text and the hotspot (focus point) set in the Studio
+export type FocusImage = { alt: string | null; hotspot: { x: number; y: number } | null; url: string | null } | null
+
+// Result of CASES_PAGE_QUERY (/cases and every case page)
+export type CasesPage = {
+  heroEyebrow: string | null
+  heroHeading: string | null
+  heroHighlight: string | null
+  heroText: string | null
+  heroImage: FocusImage
+  cardLinkLabel: string | null
+  caseEyebrow: string | null
+  backLabel: string | null
+  challengeLabel: string | null
+  resultLabel: string | null
+  moreHeading: string | null
+  ctaEyebrow: string | null
+  ctaHeading: string | null
+  ctaText: string | null
+  ctaButton: LinkValue
+  ctaImage: FocusImage
+  seo: { title: string | null; description: string | null } | null
+}
+
+// Result of CAREERS_PAGE_QUERY (/werken-bij and every vacancy page)
+export type CareersPage = {
+  heroEyebrow: string | null
+  heroHeading: string | null
+  heroHighlight: string | null
+  heroText: string | null
+  heroImage: { alt: string | null; hotspot: { x: number; y: number } | null; url: string | null } | null
+  vacanciesLabel: string | null
+  applicationEmail: string | null
+  newLabel: string | null
+  openRowTitle: string | null
+  openRowTags: string[] | null
+  openHeading: string | null
+  openText: string | null
+  openButtonLabel: string | null
+  reasons: { _key: string; icon: string | null; title: string; text: string | null }[] | null
+  backLabel: string | null
+  vacancyEyebrow: string | null
+  applyHeading: string | null
+  applyText: string | null
+  closingDateLabel: string | null
+  applyButtonLabel: string | null
+  summaryHeading: string | null
+  seo: { title: string | null; description: string | null } | null
+}
+
+// Result of ABOUT_PAGE_QUERY (/over-ons, closing banner also on /cases)
+export type AboutPage = {
+  heroEyebrow: string | null
+  heroHeading: string | null
+  heroHighlight: string | null
+  heroText: string | null
+  heroImage: { alt: string | null; url: string | null } | null
+  pillars: { _key: string; icon: string | null; title: string; text: string | null }[] | null
+  teamEyebrow: string | null
+  teamHeading: string | null
+  ctaEyebrow: string | null
+  ctaHeading: string | null
+  ctaText: string | null
+  ctaButton: LinkValue
+  ctaImage: { alt: string | null; hotspot: { x: number; y: number } | null; url: string | null } | null
+  seo: { title: string | null; description: string | null } | null
+}
+
 export type ConsultancyPage = Pick<
   Homepage,
   'heroLayout' | 'heroEyebrow' | 'heroHeading' | 'heroSubheading' | 'heroImage' | 'heroButtons'
 > & {
-  trustLabel: string | null
+  // Optional background video (MP4) in the hero; heroImage is its poster
+  heroVideoUrl: string | null
   expertiseEyebrow: string | null
   expertiseHeading: string | null
   expertiseCards: HomeCard[] | null
@@ -137,6 +278,7 @@ export type ConsultancyPage = Pick<
   ctaText: string | null
   ctaButton: LinkValue
   ctaImageUrl: string | null
+  seo: SeoValue
 }
 
 // One item of VACANCIES_QUERY
@@ -201,6 +343,7 @@ export type CaseCard = {
 
 // CASE_QUERY
 export type CaseDetail = CaseCard & {
+  seo: SeoValue
   images: { _key: string; alt: string | null; caption: string | null; url: string | null }[] | null
   challengeTitle: string | null
   challengeText: string | null

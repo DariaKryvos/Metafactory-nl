@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { NavItem } from '@/sanity/lib/types'
+import { telHref } from './phone'
 
 function isActive(pathname: string, url: string) {
   if (url === '/') return pathname === '/'
@@ -22,7 +23,15 @@ function linkClass(active: boolean) {
 const activeBar =
   "relative after:absolute after:-bottom-3 after:left-1/2 after:h-0.5 after:w-6 after:-translate-x-1/2 after:rounded-full after:bg-accent after:content-['']"
 
-export function MainNav({ items }: { items: NavItem[] }) {
+// Texts and contact details for the phone menu, from Global Settings
+type MenuExtras = {
+  siteName: string
+  button: { label: string; url: string } | null
+  email: string | null
+  phone: string | null
+}
+
+export function MainNav({ items, ...extras }: { items: NavItem[] } & MenuExtras) {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const closeMobile = useCallback(() => setMobileOpen(false), [])
@@ -85,13 +94,10 @@ export function MainNav({ items }: { items: NavItem[] }) {
         </span>
       </button>
 
-      <MobileMenu items={items} pathname={pathname} open={mobileOpen} onClose={closeMobile} />
+      <MobileMenu items={items} pathname={pathname} open={mobileOpen} onClose={closeMobile} {...extras} />
     </nav>
   )
 }
-
-const CONTACT_EMAIL = 'info@metafactory.nl'
-const PHONE = { label: '020 78 70 393', href: 'tel:+31207870393' }
 
 // Full-screen dark menu for phones and tablets: big numbered links that
 // slide in one after another, with the call-to-action and contact details
@@ -101,12 +107,16 @@ function MobileMenu({
   pathname,
   open,
   onClose,
+  siteName,
+  button,
+  email,
+  phone,
 }: {
   items: NavItem[]
   pathname: string
   open: boolean
   onClose: () => void
-}) {
+} & MenuExtras) {
   const panelRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -167,7 +177,7 @@ function MobileMenu({
       <div className="relative flex items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3 text-xl font-bold uppercase tracking-tight">
           <Image src="/logos/metafactory-mark-teal.png" alt="" width={4000} height={2048} className="h-8 w-auto" />
-          MetaFactory
+          {siteName}
         </Link>
         <button
           type="button"
@@ -240,20 +250,26 @@ function MobileMenu({
           open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
         }`}
       >
-        <Link
-          href="/contact"
-          className="flex w-full items-center justify-center gap-3 rounded-sm bg-secondary px-6 py-4 font-semibold text-white transition hover:bg-secondary/90"
-        >
-          Plan een gesprek
-          <span aria-hidden="true">↗</span>
-        </Link>
+        {button ? (
+          <Link
+            href={button.url}
+            className="flex w-full items-center justify-center gap-3 rounded-sm bg-secondary px-6 py-4 font-semibold text-white transition hover:bg-secondary/90"
+          >
+            {button.label}
+            <span aria-hidden="true">↗</span>
+          </Link>
+        ) : null}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-foreground/60">
-          <a href={`mailto:${CONTACT_EMAIL}`} className="transition hover:text-accent">
-            {CONTACT_EMAIL}
-          </a>
-          <a href={PHONE.href} className="transition hover:text-accent">
-            {PHONE.label}
-          </a>
+          {email ? (
+            <a href={`mailto:${email}`} className="transition hover:text-accent">
+              {email}
+            </a>
+          ) : null}
+          {phone ? (
+            <a href={telHref(phone)} className="transition hover:text-accent">
+              {phone}
+            </a>
+          ) : null}
         </div>
       </div>
     </div>

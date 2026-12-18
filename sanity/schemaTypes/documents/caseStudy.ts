@@ -148,40 +148,6 @@ export const caseStudyType = defineType({
       initialValue: 99,
     }),
     defineField({
-      name: 'body',
-      title: 'Project Description',
-      type: 'blockContent',
-    }),
-    defineField({
-      name: 'results',
-      title: 'Key Results',
-      description: 'Highlight measurable outcomes (e.g. "40% increase in conversions").',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          name: 'result',
-          fields: [
-            defineField({ name: 'metric', title: 'Metric', type: 'string', validation: (Rule) => Rule.required() }),
-            defineField({ name: 'value', title: 'Value', type: 'string', validation: (Rule) => Rule.required() }),
-          ],
-          preview: { select: { title: 'value', subtitle: 'metric' } },
-        },
-      ],
-    }),
-    defineField({
-      name: 'services',
-      title: 'Related Services',
-      type: 'array',
-      of: [{ type: 'reference', to: [{ type: 'service' }] }],
-    }),
-    defineField({
-      name: 'publishedAt',
-      title: 'Published Date',
-      type: 'date',
-      options: { dateFormat: 'YYYY-MM-DD' },
-    }),
-    defineField({
       name: 'seo',
       title: 'SEO & Social',
       type: 'seo',
@@ -189,7 +155,7 @@ export const caseStudyType = defineType({
   ],
 
   orderings: [
-    { title: 'Newest First', name: 'publishedAtDesc', by: [{ field: 'publishedAt', direction: 'desc' }] },
+    { title: 'Display order', name: 'orderAsc', by: [{ field: 'order', direction: 'asc' }] },
     { title: 'Client A–Z', name: 'clientAsc', by: [{ field: 'client', direction: 'asc' }] },
   ],
 

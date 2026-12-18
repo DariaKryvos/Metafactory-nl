@@ -11,7 +11,8 @@ type SplitCtaProps = {
   eyebrow: string
   heading: string
   text: string
-  button: { label: string; href: string }
+  // Optional: left out when not filled in (e.g. in Sanity)
+  button?: { label: string; href: string }
   image: {
     src: string
     alt: string
@@ -71,12 +72,14 @@ export function SplitCta({ eyebrow, heading, text, button, image, photoStyle = '
           >
             {text}
           </p>
-          <Link
-            href={button.href}
-            className="mt-8 inline-flex items-center gap-3 rounded-sm bg-secondary px-6 py-3 font-semibold text-white transition hover:brightness-110"
-          >
-            {button.label} <ArrowUpRight />
-          </Link>
+          {button ? (
+            <Link
+              href={button.href}
+              className="mt-8 inline-flex items-center gap-3 rounded-sm bg-secondary px-6 py-3 font-semibold text-white transition hover:brightness-110"
+            >
+              {button.label} <ArrowUpRight />
+            </Link>
+          ) : null}
         </div>
       </div>
 

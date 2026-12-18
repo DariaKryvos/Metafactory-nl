@@ -212,85 +212,6 @@ export const homepageType = defineType({
       ],
     }),
 
-    // ── Expertise (photo section with the card links as buttons) ──────────
-    defineField({
-      name: 'expertiseHeading',
-      title: 'Expertise — Heading',
-      type: 'string',
-      group: 'expertise',
-    }),
-    defineField({
-      name: 'expertiseText',
-      title: 'Expertise — Text',
-      type: 'text',
-      rows: 3,
-      group: 'expertise',
-    }),
-    defineField({
-      name: 'expertiseImage',
-      title: 'Expertise — Background image',
-      description: 'Shown darkened and tinted blue behind the text. The buttons come from the Cards list.',
-      type: 'image',
-      options: { hotspot: true },
-      group: 'expertise',
-    }),
-
-    // ── Intro ─────────────────────────────────────────────────────────────
-    defineField({
-      name: 'introHeading',
-      title: 'Intro — Heading',
-      type: 'string',
-      group: 'intro',
-    }),
-    defineField({
-      name: 'introText',
-      title: 'Intro — Description',
-      type: 'text',
-      rows: 5,
-      group: 'intro',
-    }),
-
-    // ── Sections ──────────────────────────────────────────────────────────
-    defineField({
-      name: 'sections',
-      title: 'Content Sections',
-      type: 'array',
-      group: 'sections',
-      of: [
-        {
-          type: 'object',
-          name: 'contentSection',
-          title: 'Content Section',
-          fields: [
-            defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (Rule) => Rule.required() }),
-            defineField({ name: 'body', title: 'Body', type: 'text', rows: 4 }),
-            defineField({
-              name: 'image',
-              title: 'Image',
-              type: 'image',
-              options: { hotspot: true },
-              fields: [
-                defineField({
-                  name: 'alt',
-                  title: 'Alt Text',
-                  type: 'string',
-                  validation: (Rule) => Rule.required().error('Alt text is required.'),
-                }),
-              ],
-            }),
-            defineField({
-              name: 'imagePosition',
-              title: 'Image Position',
-              type: 'string',
-              options: { list: ['Left', 'Right'], layout: 'radio' },
-              initialValue: 'Right',
-            }),
-          ],
-          preview: { select: { title: 'heading' } },
-        },
-      ],
-    }),
-
     // ── SEO ───────────────────────────────────────────────────────────────
     defineField({
       name: 'seo',
@@ -305,9 +226,6 @@ export const homepageType = defineType({
     { name: 'cards', title: 'Cards' },
     { name: 'technology', title: 'Technology' },
     { name: 'cta', title: 'Closing' },
-    { name: 'expertise', title: 'Expertise' },
-    { name: 'intro', title: 'Intro' },
-    { name: 'sections', title: 'Sections' },
     { name: 'seo', title: 'SEO' },
   ],
 

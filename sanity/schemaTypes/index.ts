@@ -9,9 +9,12 @@ import { homepageType } from './documents/homepage'
 import { globalSettingsType } from './documents/globalSettings'
 import { consultancyPageType } from './documents/consultancyPage'
 import { blogPageType } from './documents/blogPage'
+import { aboutPageType } from './documents/aboutPage'
+import { careersPageType } from './documents/careersPage'
+import { casesPageType } from './documents/casesPage'
+import { formsPageType } from './documents/formsPage'
 
 // Collection documents
-import { serviceType } from './documents/service'
 import { caseStudyType } from './documents/caseStudy'
 import { postType } from './documents/post'
 import { authorType } from './documents/author'
@@ -30,9 +33,12 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     globalSettingsType,
     consultancyPageType,
     blogPageType,
+    aboutPageType,
+    careersPageType,
+    casesPageType,
+    formsPageType,
 
     // Collections
-    serviceType,
     caseStudyType,
     postType,
     authorType,

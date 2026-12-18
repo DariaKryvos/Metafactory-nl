@@ -10,7 +10,7 @@ import { PageHero } from '@/components/page-hero'
 import { getBlogPosts } from '@/sanity/lib/data'
 
 export const metadata: Metadata = {
-  title: 'Blogs | MetaFactory',
+  title: 'Blogs',
   description: 'Kennis, inzichten en praktijkervaring over software engineering, AI en moderne softwareontwikkeling.',
 }
 

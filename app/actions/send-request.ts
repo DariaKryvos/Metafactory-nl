@@ -9,8 +9,8 @@
 // - MS_CLIENT_ID      Application (client) ID of the app registration
 // - MS_CLIENT_SECRET  Client secret of that app registration
 // - MAIL_SENDER       Mailbox the e-mail is sent from, e.g. website@metafactory.nl
-// - CONTACT_TO        Recipient of "Plan een gesprek" (default info@metafactory.nl)
-// - DEMO_TO           Recipient of "Plan een demo" (default openjcockpit@metafactory.nl)
+// - CONTACT_TO        Optional: overrides the "Plan een gesprek" recipient from Sanity (Forms)
+// - DEMO_TO           Optional: overrides the "Plan een demo" recipient from Sanity (Forms)
 //
 // One-time setup by the Microsoft 365 admin: an App registration in Microsoft
 // Entra with the application permission Mail.Send (admin consent), limited to
@@ -22,6 +22,8 @@
 //
 // Anyone can call this function (it's a public form), so every field is
 // checked and limited here on the server.
+
+import { getForms } from '@/sanity/lib/data'
 
 export type RequestKind = 'gesprek' | 'demo'
 
@@ -110,11 +112,13 @@ async function sendViaGraph(mail: { to: string; subject: string; text: string; r
 
 // ── Recipients ──────────────────────────────────────────────────────────
 
-// "Plan een gesprek" → info@, "Plan een demo" → openjcockpit@
-function recipientFor(kind: RequestKind) {
+// Set per form in the Studio (Forms → "Requests are sent to"). The
+// environment variables CONTACT_TO / DEMO_TO still win, e.g. for testing.
+async function recipientFor(kind: RequestKind) {
+  const forms = await getForms()
   return kind === 'demo'
-    ? process.env.DEMO_TO || 'openjcockpit@metafactory.nl'
-    : process.env.CONTACT_TO || 'info@metafactory.nl'
+    ? process.env.DEMO_TO || forms?.demoRecipient || null
+    : process.env.CONTACT_TO || forms?.gesprekRecipient || null
 }
 
 // ── The server function the forms call ──────────────────────────────────
@@ -154,7 +158,11 @@ export async function sendRequest(kind: RequestKind, input: Record<string, unkno
     .join('\n')
 
   try {
-    const to = recipientFor(kind)
+    const to = await recipientFor(kind)
+    if (!to) {
+      console.error(`[send-request] no recipient for "${kind}" (Sanity → Forms → Requests are sent to)`)
+      return { ok: false, error: 'not-configured' }
+    }
     const result = await sendViaGraph({ to, subject, text, replyTo: { name, address: email } })
     if (result === 'not-configured') {
       if (process.env.NODE_ENV !== 'production') {

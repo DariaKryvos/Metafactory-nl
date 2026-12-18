@@ -1,25 +1,27 @@
 import type { Metadata } from 'next'
 
 import { JoinBanner, OverOnsHero, Pillars, TeamGrid } from '@/components/over-ons'
-import { getTeam } from '@/sanity/lib/data'
+import { getAboutPage, getTeam } from '@/sanity/lib/data'
+import { seoMetadata } from '@/sanity/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Over ons | MetaFactory',
-  description:
-    'Het MetaFactory team: een bijzondere mix van professionals, thuis in softwareontwikkeling, operational excellence, gebruikersgerichte aanpak en co-creatie.',
+// Title and description for search engines: the SEO tab of the
+// "Over ons page" document in the Studio.
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata((await getAboutPage())?.seo)
 }
 
-// /over-ons — team members come from Sanity (Team, sorted by Display Order).
-// Hero, pillars and banner text is fixed for now (from metafactory.nl/over-ons).
+// /over-ons — everything comes from Sanity: texts and photos from the
+// "Over ons page" document, the people from "Team" (sorted by Display Order).
 export default async function OverOnsPage() {
-  const team = await getTeam()
+  const [page, team] = await Promise.all([getAboutPage(), getTeam()])
+  if (!page) return null
 
   return (
     <>
-      <OverOnsHero />
-      <Pillars />
-      <TeamGrid team={team} />
-      <JoinBanner />
+      <OverOnsHero page={page} />
+      <Pillars page={page} />
+      <TeamGrid page={page} team={team} />
+      <JoinBanner page={page} />
     </>
   )
 }

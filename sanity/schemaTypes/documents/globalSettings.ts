@@ -33,6 +33,17 @@ export const globalSettingsType = defineType({
 
     // ── Navigation ───────────────────────────────────────────────────────
     defineField({
+      name: 'headerButton',
+      title: 'Header — Button',
+      description: 'The button at the top right, also shown at the bottom of the phone menu.',
+      type: 'object',
+      group: 'navigation',
+      fields: [
+        defineField({ name: 'label', title: 'Label', type: 'string' }),
+        defineField({ name: 'url', title: 'Link', type: 'string' }),
+      ],
+    }),
+    defineField({
       name: 'navigation',
       title: 'Navigation Items',
       type: 'array',
@@ -112,11 +123,85 @@ export const globalSettingsType = defineType({
       ],
     }),
     defineField({
+      name: 'footerButton',
+      title: 'Footer — Button',
+      type: 'object',
+      group: 'footer',
+      fields: [
+        defineField({ name: 'label', title: 'Label', type: 'string' }),
+        defineField({ name: 'url', title: 'Link', type: 'string' }),
+      ],
+    }),
+    defineField({
+      name: 'footerContactHeading',
+      title: 'Footer — Contact column heading',
+      description: 'Heading above the phone number, e-mail and address (from the Contact tab).',
+      type: 'string',
+      group: 'footer',
+    }),
+    defineField({
       name: 'footerCopyright',
       title: 'Footer — Copyright Text',
       type: 'string',
       group: 'footer',
-      description: 'e.g. "© 2024 MetaFactory. All rights reserved."',
+      description: 'The "©" and the current year are added automatically in front, e.g. "MetaFactory B.V." → "© 2026 MetaFactory B.V.".',
+    }),
+    defineField({
+      name: 'footerLegalLinks',
+      title: 'Footer — Policy links',
+      description: 'Small links at the bottom right, e.g. the information security and AI policies.',
+      type: 'array',
+      group: 'footer',
+      of: [
+        {
+          type: 'object',
+          name: 'legalLink',
+          fields: [
+            defineField({ name: 'label', title: 'Label', type: 'string', validation: (Rule) => Rule.required() }),
+            defineField({ name: 'url', title: 'URL', type: 'string', validation: (Rule) => Rule.required() }),
+          ],
+          preview: { select: { title: 'label', subtitle: 'url' } },
+        },
+      ],
+    }),
+    defineField({
+      name: 'footerPhotos',
+      title: 'Footer — Photos per page',
+      description:
+        'The photo on the right of the footer. Each photo lists the pages it is shown on (the start of the address, e.g. "/cases" also covers every case). A photo without pages is used everywhere else.',
+      type: 'array',
+      group: 'footer',
+      of: [
+        {
+          type: 'object',
+          name: 'footerPhoto',
+          fields: [
+            defineField({
+              name: 'image',
+              title: 'Photo',
+              type: 'image',
+              options: { hotspot: true },
+              fields: [defineField({ name: 'alt', title: 'Alt Text', type: 'string' })],
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'paths',
+              title: 'Pages',
+              description: 'e.g. /consultancy, /werken-bij. Leave empty for the default photo.',
+              type: 'array',
+              of: [{ type: 'string' }],
+              options: { layout: 'tags' },
+            }),
+          ],
+          preview: {
+            select: { media: 'image', paths: 'paths' },
+            prepare: ({ media, paths }) => ({
+              title: paths?.length ? paths.join(', ') : 'Default (all other pages)',
+              media,
+            }),
+          },
+        },
+      ],
     }),
 
     // ── Contact ──────────────────────────────────────────────────────────
@@ -135,8 +220,16 @@ export const globalSettingsType = defineType({
     defineField({
       name: 'contactAddress',
       title: 'Contact — Address',
+      description: 'A new line in the text is a line break on the site.',
       type: 'text',
       rows: 3,
+      group: 'contact',
+    }),
+    defineField({
+      name: 'contactMapsUrl',
+      title: 'Contact — Map link',
+      description: 'Opens when the address is clicked, e.g. a Google Maps link.',
+      type: 'url',
       group: 'contact',
     }),
 

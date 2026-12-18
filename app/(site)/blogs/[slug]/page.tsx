@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<'/blogs/[slug]'>): 
   const post = await getPost((await params).slug)
   if (!post) return {}
   return {
-    title: `${post.title} | MetaFactory`,
+    title: post.title,
     description: post.excerpt ?? undefined,
     openGraph: post.coverImage?.url ? { images: [post.coverImage.url] } : undefined,
   }

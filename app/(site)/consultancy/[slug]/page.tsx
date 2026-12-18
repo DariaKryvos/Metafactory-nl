@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<'/consultancy/[slug
   const item = getExpertise((await params).slug)
   if (!item) return {}
   return {
-    title: `${item.title} | MetaFactory`,
+    title: item.title,
     description: item.summary,
   }
 }

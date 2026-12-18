@@ -77,7 +77,15 @@ export const consultancyPageType = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({ name: 'heroSubheading', title: 'Hero — Subheading', type: 'text', rows: 3, group: 'hero' }),
-    imageWithAlt('heroImage', 'Hero — Image', 'hero'),
+    imageWithAlt('heroImage', 'Hero — Image', 'hero', 'With a video: the still shown while the video loads (and for visitors who prefer less motion).'),
+    defineField({
+      name: 'heroVideo',
+      title: 'Hero — Background video',
+      description: 'Optional MP4 (no sound, a few MB). Plays slowed down instead of the photo.',
+      type: 'file',
+      group: 'hero',
+      options: { accept: 'video/mp4' },
+    }),
     defineField({
       name: 'heroButtons',
       title: 'Hero — Buttons',
@@ -102,13 +110,6 @@ export const consultancyPageType = defineType({
           preview: { select: { title: 'label', subtitle: 'url' } },
         },
       ],
-    }),
-    defineField({
-      name: 'trustLabel',
-      title: 'Logo bar — Label',
-      description: 'Text next to the client logos, e.g. "Vertrouwd door organisaties die vooruit willen."',
-      type: 'string',
-      group: 'hero',
     }),
 
     // ── Expertise cards ───────────────────────────────────────────────────

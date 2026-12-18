@@ -4,8 +4,8 @@ import Link from 'next/link'
 import type { CaseCard as CaseCardData, CaseDetail } from '@/sanity/lib/types'
 import { Eyebrow } from './eyebrow'
 
-// Building blocks of /cases and /cases/[slug]. Content comes from Sanity
-// (Case Studies), text from metafactory.nl/cases.
+// Building blocks of /cases and /cases/[slug]. The cases come from Sanity
+// (Case Studies); labels such as "Vraagstuk" from the "Cases page" document.
 
 function Container({ className = '', children }: { className?: string; children: React.ReactNode }) {
   return (
@@ -47,7 +47,7 @@ export function Tags({ tags, light }: { tags: string[] | null; light?: boolean }
 
 // ── Case card (overview + "Meer cases") ─────────────────────────────────
 
-export function CaseCard({ item, priority }: { item: CaseCardData; priority?: boolean }) {
+export function CaseCard({ item, priority, linkLabel }: { item: CaseCardData; priority?: boolean; linkLabel?: string | null }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-foreground/10 bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative aspect-[16/10] overflow-hidden bg-foreground/5">
@@ -73,15 +73,25 @@ export function CaseCard({ item, priority }: { item: CaseCardData; priority?: bo
         <div className="mt-5">
           <Tags tags={item.tags} />
         </div>
-        <p className="mt-auto flex items-center gap-2 pt-6 text-sm font-semibold text-foreground group-hover:text-accent">
-          Bekijk de case <span aria-hidden="true" className="transition group-hover:translate-x-1">→</span>
-        </p>
+        {linkLabel ? (
+          <p className="mt-auto flex items-center gap-2 pt-6 text-sm font-semibold text-foreground group-hover:text-accent">
+            {linkLabel} <span aria-hidden="true" className="transition group-hover:translate-x-1">→</span>
+          </p>
+        ) : null}
       </div>
     </article>
   )
 }
 
-export function CaseGridSection({ cases, heading }: { cases: CaseCardData[]; heading?: string }) {
+export function CaseGridSection({
+  cases,
+  heading,
+  linkLabel,
+}: {
+  cases: CaseCardData[]
+  heading?: string | null
+  linkLabel?: string | null
+}) {
   if (cases.length === 0) return null
   return (
     <Container className="py-14 lg:py-20">
@@ -89,7 +99,7 @@ export function CaseGridSection({ cases, heading }: { cases: CaseCardData[]; hea
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {cases.map((item, index) => (
           <li key={item._id}>
-            <CaseCard item={item} priority={index === 0} />
+            <CaseCard item={item} priority={index === 0} linkLabel={linkLabel} />
           </li>
         ))}
       </ul>
@@ -99,14 +109,14 @@ export function CaseGridSection({ cases, heading }: { cases: CaseCardData[]; hea
 
 // ── Case detail: challenge + quote ──────────────────────────────────────
 
-export function CaseChallenge({ item }: { item: CaseDetail }) {
+export function CaseChallenge({ item, label }: { item: CaseDetail; label?: string | null }) {
   if (!item.challengeTitle && !item.challengeText) return null
   const quote = item.quote
 
   return (
     <Container className="grid gap-12 py-14 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-20">
       <div>
-        <Eyebrow>Vraagstuk</Eyebrow>
+        {label ? <Eyebrow>{label}</Eyebrow> : null}
         {item.challengeTitle ? (
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">{item.challengeTitle}</h2>
         ) : null}
@@ -144,7 +154,7 @@ export function CaseChallenge({ item }: { item: CaseDetail }) {
 
 // ── Case detail: result + highlights ────────────────────────────────────
 
-export function CaseResult({ item }: { item: CaseDetail }) {
+export function CaseResult({ item, label }: { item: CaseDetail; label?: string | null }) {
   const image = item.images?.[0]
   if (!item.resultTitle && !item.resultText && !item.highlights?.length) return null
 
@@ -158,7 +168,7 @@ export function CaseResult({ item }: { item: CaseDetail }) {
             </div>
           ) : null}
           <div>
-            <Eyebrow>Resultaat</Eyebrow>
+            {label ? <Eyebrow>{label}</Eyebrow> : null}
             {item.resultTitle ? (
               <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">{item.resultTitle}</h2>
             ) : null}

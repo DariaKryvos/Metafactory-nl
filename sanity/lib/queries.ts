@@ -16,7 +16,20 @@ export const SETTINGS_QUERY = defineQuery(`
       label,
       url,
       children[]{ _key, label, url }
-    }
+    },
+    headerButton{ label, url },
+    footerTagline,
+    footerButton{ label, url },
+    footerColumns[]{ _key, heading, links[]{ _key, label, url } },
+    footerContactHeading,
+    footerCopyright,
+    footerLegalLinks[]{ _key, label, url },
+    footerPhotos[]{ _key, paths, image{ alt, hotspot{ x, y }, "url": asset->url } },
+    contactEmail,
+    contactPhone,
+    contactAddress,
+    contactMapsUrl,
+    seo{ title, description }
   }
 `)
 
@@ -64,9 +77,7 @@ export const HOMEPAGE_QUERY = defineQuery(`
     },
     ctaHeading,
     ctaColumns[]{ _key, eyebrow, text, buttonLabel, buttonUrl, buttonStyle },
-    expertiseHeading,
-    expertiseText,
-    "expertiseImageUrl": expertiseImage.asset->url
+    seo{ title, description }
   }
 `)
 
@@ -84,7 +95,7 @@ export const CONSULTANCY_QUERY = defineQuery(`
       "height": asset->metadata.dimensions.height
     },
     heroButtons[]{ _key, label, url, style },
-    trustLabel,
+    "heroVideoUrl": heroVideo.asset->url,
     expertiseEyebrow,
     expertiseHeading,
     expertiseCards[]{
@@ -102,7 +113,8 @@ export const CONSULTANCY_QUERY = defineQuery(`
     ctaHeading,
     ctaText,
     ctaButton{ label, url },
-    "ctaImageUrl": ctaImage.asset->url
+    "ctaImageUrl": ctaImage.asset->url,
+    seo{ title, description }
   }
 `)
 
@@ -205,6 +217,132 @@ export const VACANCY_QUERY = defineQuery(`
   }
 `)
 
+// Over ons page texts and photos (singleton "aboutPage"). The closing banner
+// is also used at the bottom of /cases.
+export const ABOUT_PAGE_QUERY = defineQuery(`
+  *[_id == "aboutPage"][0]{
+    heroEyebrow,
+    heroHeading,
+    heroHighlight,
+    heroText,
+    heroImage{ alt, "url": asset->url },
+    pillars[]{ _key, icon, title, text },
+    teamEyebrow,
+    teamHeading,
+    ctaEyebrow,
+    ctaHeading,
+    ctaText,
+    ctaButton{ label, url },
+    ctaImage{ alt, hotspot{ x, y }, "url": asset->url },
+    seo{ title, description }
+  }
+`)
+
+// Werken bij texts (singleton "careersPage"): /werken-bij and the shared
+// parts of every vacancy page.
+export const CAREERS_PAGE_QUERY = defineQuery(`
+  *[_id == "careersPage"][0]{
+    heroEyebrow,
+    heroHeading,
+    heroHighlight,
+    heroText,
+    heroImage{ alt, hotspot{ x, y }, "url": asset->url },
+    vacanciesLabel,
+    applicationEmail,
+    newLabel,
+    openRowTitle,
+    openRowTags,
+    openHeading,
+    openText,
+    openButtonLabel,
+    reasons[]{ _key, icon, title, text },
+    backLabel,
+    vacancyEyebrow,
+    applyHeading,
+    applyText,
+    closingDateLabel,
+    applyButtonLabel,
+    summaryHeading,
+    seo{ title, description }
+  }
+`)
+
+// Cases texts (singleton "casesPage"): /cases banner and the shared parts of
+// every case page.
+export const CASES_PAGE_QUERY = defineQuery(`
+  *[_id == "casesPage"][0]{
+    heroEyebrow,
+    heroHeading,
+    heroHighlight,
+    heroText,
+    heroImage{ alt, hotspot{ x, y }, "url": asset->url },
+    cardLinkLabel,
+    caseEyebrow,
+    backLabel,
+    challengeLabel,
+    resultLabel,
+    moreHeading,
+    ctaEyebrow,
+    ctaHeading,
+    ctaText,
+    ctaButton{ label, url },
+    ctaImage{ alt, hotspot{ x, y }, "url": asset->url },
+    seo{ title, description }
+  }
+`)
+
+// Texts of the two forms (singleton "formsPage"), plus the contact details
+// and site name from Global Settings that the "Plan een gesprek" form shows.
+export const FORMS_QUERY = defineQuery(`
+  *[_id == "formsPage"][0]{
+    gesprekRecipient,
+    gesprekHeading,
+    gesprekIntro,
+    gesprekSteps[]{ _key, icon, text },
+    directContactLabel,
+    topicLabel,
+    gesprekTopics[]{ _key, label, paths },
+    dateLabel,
+    messageLabel,
+    messagePlaceholder,
+    gesprekButton,
+    gesprekThanksHeading,
+    gesprekThanksText,
+    demoRecipient,
+    demoEyebrow,
+    demoHeading,
+    demoHighlight,
+    demoIntro,
+    demoImage{ alt, "url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height },
+    demoFormHeading,
+    interestLabel,
+    interestPlaceholder,
+    demoTopics,
+    demoButton,
+    demoPrivacy,
+    demoThanksHeading,
+    demoThanksText,
+    nameLabel,
+    namePlaceholder,
+    emailLabel,
+    emailPlaceholder,
+    organisationLabel,
+    organisationPlaceholder,
+    optionalLabel,
+    sendingLabel,
+    closeLabel,
+    errorText,
+    seo{ title, description },
+    "contact": *[_id == "globalSettings"][0]{
+      siteName,
+      contactEmail,
+      contactPhone,
+      contactAddress,
+      contactMapsUrl
+    }
+  }
+`)
+
 // Team for /over-ons, in "Display Order".
 export const TEAM_QUERY = defineQuery(`
   *[_type == "teamMember"] | order(order asc, name asc){
@@ -252,6 +390,7 @@ export const CASE_QUERY = defineQuery(`
     resultTitle,
     resultText,
     highlights[]{ _key, title, text },
+    seo{ title, description },
     "others": *[_type == "caseStudy" && slug.current != $slug && defined(slug.current)]
       | order(order asc, client asc){
       _id, title, "slug": slug.current, client, shortDescription, tags,

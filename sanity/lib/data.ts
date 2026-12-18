@@ -3,11 +3,15 @@ import { cacheLife, cacheTag } from 'next/cache'
 import { client } from './client'
 import { sanityFetch } from './live'
 import {
+  ABOUT_PAGE_QUERY,
   BLOG_POSTS_QUERY,
+  CAREERS_PAGE_QUERY,
   CASE_QUERY,
   CASE_SLUGS_QUERY,
+  CASES_PAGE_QUERY,
   CASES_QUERY,
   CONSULTANCY_QUERY,
+  FORMS_QUERY,
   HOMEPAGE_QUERY,
   POST_QUERY,
   POST_SLUGS_QUERY,
@@ -18,10 +22,14 @@ import {
   VACANCY_SLUGS_QUERY,
 } from './queries'
 import type {
+  AboutPage,
   BlogPost,
+  CareersPage,
   CaseCard,
   CaseDetail,
+  CasesPage,
   ConsultancyPage,
+  FormsContent,
   Homepage,
   PostDetail,
   SiteSettings,
@@ -119,6 +127,54 @@ export async function getVacancy(slug: string): Promise<VacancyDetail | null> {
   if (tags.length > 0) cacheTag(...tags)
 
   return data as VacancyDetail | null
+}
+
+// Same caching pattern. Over ons page texts and photos; null until the
+// "Over ons page" document is published in the Studio.
+export async function getAboutPage(): Promise<AboutPage | null> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: ABOUT_PAGE_QUERY, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return data as AboutPage | null
+}
+
+// Same caching pattern. Werken bij texts; null until the "Werken bij page"
+// document is published in the Studio.
+export async function getCareersPage(): Promise<CareersPage | null> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: CAREERS_PAGE_QUERY, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return data as CareersPage | null
+}
+
+// Same caching pattern. Cases texts; null until the "Cases page" document
+// is published in the Studio.
+export async function getCasesPage(): Promise<CasesPage | null> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: CASES_PAGE_QUERY, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return data as CasesPage | null
+}
+
+// Same caching pattern. Texts of both forms; null until the "Forms"
+// document is published in the Studio.
+export async function getForms(): Promise<FormsContent | null> {
+  'use cache'
+  cacheLife('hours')
+
+  const { data, tags } = await sanityFetch({ query: FORMS_QUERY, stega: false })
+  if (tags.length > 0) cacheTag(...tags)
+
+  return data as FormsContent | null
 }
 
 // Same caching pattern. Team members for /over-ons, in display order.

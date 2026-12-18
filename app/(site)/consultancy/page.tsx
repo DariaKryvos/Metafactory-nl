@@ -7,18 +7,13 @@ import { CtaBanner } from '@/components/cta-banner'
 import { ConsultancyHero } from '@/components/consultancy-hero'
 import { HomeCards } from '@/components/home-cards'
 import { getConsultancyPage } from '@/sanity/lib/data'
+import { seoMetadata } from '@/sanity/lib/seo'
 
-// Background video for the hero (files in public/videos; converted from the
-// office recording to H.264 MP4, no audio). Set to null to show the hero
-// photo from the Studio instead.
-const HERO_VIDEO: { src: string; poster: string } | null = {
-  src: '/videos/consultancy.mp4',
-  poster: '/videos/consultancy-poster.jpg',
-}
 
-export const metadata: Metadata = {
-  title: 'Consultancy | MetaFactory',
-  description: 'Ervaren engineers, moderne technologie en AI voor kritieke systemen.',
+// Title and description for search engines: the SEO tab of the
+// "Consultancy page" document in the Studio.
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata((await getConsultancyPage())?.seo)
 }
 
 // /consultancy — content comes from the "Consultancy page" document in the
@@ -37,7 +32,9 @@ export default async function ConsultancyPage() {
 
   return (
     <>
-      <ConsultancyHero {...page} video={HERO_VIDEO} />
+      {/* Background video from the Studio (Hero — Background video); the hero
+          image is its poster. Without a video the hero shows the image. */}
+      <ConsultancyHero {...page} video={page.heroVideoUrl ? { src: page.heroVideoUrl } : null} />
       <ClientLogos />
       <HomeCards cards={page.expertiseCards} eyebrow={page.expertiseEyebrow} heading={page.expertiseHeading} />
       <ApproachSteps

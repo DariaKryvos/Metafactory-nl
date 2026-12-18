@@ -18,8 +18,9 @@ type PageHeroProps = {
   text: string | string[]
   // Optional bold line after the text (e.g. a tagline)
   tagline?: string
-  // Photo; also the poster while a video loads
-  image: { src: string; alt: string }
+  // Photo; also the poster while a video loads. Optional: without photo or
+  // video the banner is text only.
+  image?: { src: string; alt: string }
   // CSS object-position for the desktop photo/video (default: right edge)
   imagePosition?: string
   // Optional background video instead of the photo (slowed down, lightened)
@@ -50,19 +51,20 @@ export function PageHero({
       className={`relative isolate overflow-hidden bg-surface ${tall ? 'lg:flex lg:min-h-[min(720px,80vh)] lg:items-center' : ''}`}
     >
       {/* Desktop: photo or video on the right, fading into the background */}
+      {image || video ? (
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[66%] lg:block">
         {video ? (
           <>
             <HeroVideo
               src={video}
-              poster={image.src}
+              poster={image?.src}
               className="absolute inset-0 h-full w-full object-cover dark:opacity-60"
               style={{ objectPosition: imagePosition }}
             />
             {/* Same light white wash as the Consultancy video, left side only */}
             <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent to-50% dark:hidden" />
           </>
-        ) : (
+        ) : image ? (
           <Image
             src={image.src}
             alt=""
@@ -72,11 +74,12 @@ export function PageHero({
             className="object-cover dark:opacity-60"
             style={{ objectPosition: imagePosition }}
           />
-        )}
+        ) : null}
         <div className="absolute inset-0 bg-gradient-to-r from-surface from-5% via-surface/40 via-35% to-transparent to-65%" />
         {/* Orange corner accent */}
         <div className="absolute bottom-0 right-0 h-20 w-20 bg-secondary [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
       </div>
+      ) : null}
 
       <div className="mx-auto w-full max-w-[1360px] px-4 pb-14 pt-12 sm:px-6 lg:px-8 lg:py-24 2xl:max-w-[min(94vw,2200px)]">
         <div className="max-w-xl">
@@ -101,13 +104,15 @@ export function PageHero({
       </div>
 
       {/* Phones and tablets: photo or video below the text */}
-      <div className="relative aspect-[2/1] w-full lg:hidden">
-        {video ? (
-          <HeroVideo src={video} poster={image.src} className="absolute inset-0 h-full w-full object-cover" />
-        ) : (
-          <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover" />
-        )}
-      </div>
+      {image || video ? (
+        <div className="relative aspect-[2/1] w-full lg:hidden">
+          {video ? (
+            <HeroVideo src={video} poster={image?.src} className="absolute inset-0 h-full w-full object-cover" />
+          ) : image ? (
+            <Image src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover" />
+          ) : null}
+        </div>
+      ) : null}
     </section>
   )
 }
